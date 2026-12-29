@@ -44,7 +44,7 @@ $$
 
 for as long as the curve remains smooth and free of self-intersections.
 
-The paper establishes a constructive form of this conjecture for general filament geometries. Given any smooth binormal flow of embedded closed curves on $[0, T]$, it constructs smooth finite-energy solutions carrying a single degree-one vortex filament that converges uniformly to the prescribed flow as $\varepsilon \to 0$. At distances of order $\varepsilon$ from the filament, the solution is modelled in each normal plane on the planar degree-one Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$, a solution of
+The paper establishes a constructive form of this conjecture for general filament geometries. Given any smooth binormal flow of embedded closed curves on $[0, T]$, the authors construct smooth finite-energy solutions carrying a single degree-one vortex filament that converges uniformly to the prescribed flow as $\varepsilon \to 0$. At distances of order $\varepsilon$ from the filament, the solution is modelled in each normal plane on the planar degree-one Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$, a solution of
 
 $$
 \Delta W + (1 - |W|^2) W = 0 \quad \text{in } \mathbb{R}^2, \qquad w(0) = 0, \qquad w(r) \to 1 \enspace (r \to \infty).
