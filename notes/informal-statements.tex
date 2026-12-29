@@ -291,7 +291,7 @@ $\widetilde U(X,t)=U(\e X,t)$ and
  H_t h=-\Delta_Xh+(|\widetilde U|^2-1)h
  +2\re\bigl(\overline{\widetilde U}h\bigr)\widetilde U .
 \]
-\begin{internal}[Theorem 4 and Lemma 8.12 of \href{https://arxiv.org/abs/2609.13078v1}{arXiv:2609.13078v1}, node L18]
+\begin{internal}[Theorem 4 and Lemma 8.12 of \href{https://arxiv.org/abs/2609.13078v1}{arXiv:2609.13078v1}]
 There are constants $C_T,C_{\rm lin}>0$ such that, for all integers $M\ge20$ and
 $N\ge12$, the families in Internal result II can be chosen so that the following
 holds for every initial curve in $\mathcal O$ and all $0<\e<\e_0$. For every
@@ -308,12 +308,15 @@ depend on $M$ and $N$.
 \end{internal}
 \noindent The operator $H_t$ is linear over $\R$ but not over $\C$, and no
 orthogonality condition is imposed on $F$ or $\Phi$.
+L18 gives the mild-solution estimate for one prescribed flow. Its rate and
+prefactor are independent of the approximation orders.
 \section{From the internal results to the targets}
 Targets~A and~B follow from Internal results I--III as in Section~9 of the paper.
 Let $C_0=C_{\rm lin}+1$, fix an integer $m\ge7$ and put $d=4m+mC_0T$. Choose
 $N\ge\max(m,12)$ sufficiently large, then $M\ge2d+4$, and only then $\e$ small.
 
 Internal result III extends to $H^m$ with the bound $C_m\e^{-d}$ (Corollary 9.1).
+In Lean this is proved for smooth forcings only (node F1).
 A contraction argument then gives a smooth solution
 $u_\e(x,t)=U(x,t)+\Phi(x/\e,t)$ with
 $\sup_t\|\Phi(\cdot,t)\|_{H^m}\le\e^{d+1}$ (Proposition 9.2). Since this
