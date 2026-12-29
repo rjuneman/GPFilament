@@ -8,11 +8,8 @@ This repository is a [Lean 4](https://lean-lang.org) formalisation of
 > M. del Pino, R. Juneman, M. Musso, J. Wei, *On the vortex filament conjecture for the Gross–Pitaevskii equation*,
 > [arXiv:2609.13078v1](https://arxiv.org/abs/2609.13078v1).
 
-In particular, the repository formalises the construction of smooth Gross–Pitaevskii solutions whose degree-one vortex
-filaments follow a given binormal flow, together with a refined law for the filament motion. The formal statements of
-both results are contained in [`GPChallenge.lean`](GPChallenge.lean), which imports only Mathlib. The proofs are in the
-library [`GPFilament/`](GPFilament); [`GPSolution.lean`](GPSolution.lean) uses it to prove both theorems exactly as
-stated in `GPChallenge.lean`.
+The main results are stated without proof in [`GPChallenge.lean`](GPChallenge.lean), which imports only Mathlib;
+[`GPSolution.lean`](GPSolution.lean) proves them exactly as stated there, using the library [`GPFilament/`](GPFilament).
 
 The proofs are complete: nothing is left as `sorry`, and nothing is assumed beyond Lean's three standard axioms
 (`propext`, `Classical.choice` and `Quot.sound`). Apart from Mathlib, the only import is
@@ -26,54 +23,38 @@ the same sense.
 - `vortex_filament` (Theorem 1 of the paper): given a smooth embedded closed binormal flow on a finite time interval,
   there are smooth finite-energy solutions of the three-dimensional Gross–Pitaevskii equation whose degree-one vortex
   filaments converge to the prescribed flow.
-- `vortex_filament_refined`: for any integer q ≥ 0, the solutions can be chosen so that their filaments follow a
-  corrected binormal flow up to an error O(ε |log ε|^b) in the Sobolev space H^q.
+- `vortex_filament_refined`: for any integer $q \ge 0$, the solutions can be chosen so that their filaments follow a
+  corrected binormal flow up to an error $O(\varepsilon |\log \varepsilon|^b)$ in the Sobolev space $H^q$.
 
 ## Background and formal statements
 
-### The problem
+### The mathematical problem
 
-For a small parameter ε > 0, we consider the three-dimensional Gross–Pitaevskii equation
+For a small parameter $\varepsilon > 0$, we consider the three-dimensional Gross–Pitaevskii equation
 
-    i |log ε| ∂ₜu + Δu + ε⁻² (1 − |u|²) u = 0,   x ∈ ℝ³,  0 ≤ t ≤ T,
+$$
+i \thinspace |\log \varepsilon| \thinspace \partial_t u + \Delta u + \varepsilon^{-2} (1 - |u|^2) u = 0, \qquad x \in \mathbb{R}^3, \quad 0 \le t \le T,
+$$
 
-for a complex-valued function u(x, t). This equation is a model for superfluids and Bose–Einstein condensates. A vortex
-filament is a curve along which u vanishes and around which its phase has nonzero degree. The vortex filament conjecture
-predicts that, as ε → 0, a filament moves to leading order by the binormal flow
+for a complex-valued order parameter $u(x, t)$ modelling a superfluid or Bose–Einstein condensate. A *vortex filament* is a curve along which $u$ vanishes and around which its phase has non-zero winding number (degree). The factor $|\log \varepsilon|$ selects the slow time scale on which a thin filament moves; the vortex filament conjecture predicts that, as $\varepsilon \to 0$, its leading-order evolution is governed by the binormal curvature flow
 
-    ∂ₜγ = ∂ₛγ × ∂ₛₛγ,   |∂ₛγ| = 1,
+$$
+\partial_t \gamma = \partial_s \gamma \times \partial_{ss} \gamma, \qquad |\partial_s \gamma| = 1,
+$$
 
-as long as it remains smooth and separated from other filaments.
+for as long as the curve remains smooth and free of self-intersections.
 
-The paper proves one form of this conjecture. Given a smooth binormal flow of embedded closed curves on [0, T], it
-constructs solutions with a single filament of degree one, which converges uniformly to the given flow as ε → 0. At
-distances of order ε from the filament, the solution is close, up to a phase factor, to the degree-one Ginzburg–Landau
-vortex W = w(r) e^{iθ} in the plane normal to the filament. This vortex solves
+The paper establishes a constructive form of this conjecture for general filament geometries. Given any smooth binormal flow of embedded closed curves on $[0, T]$, it constructs smooth finite-energy solutions carrying a single degree-one vortex filament that converges uniformly to the prescribed flow as $\varepsilon \to 0$. At distances of order $\varepsilon$ from the filament, the solution is modelled in each normal plane on the planar degree-one Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$, where $w$ solves
 
-    ΔW + (1 − |W|²) W = 0  in ℝ²,   w(0) = 0,   w(r) → 1  (r → ∞).
+$$
+\Delta W + (1 - |W|^2) W = 0 \quad \text{in } \mathbb{R}^2, \qquad w(0) = 0, \qquad w(r) \to 1 \enspace (r \to \infty).
+$$
 
-### Results from GLSolvability
+Away from the filament, $|u| \to 1$ and the phase gradient converges to the Biot–Savart field of the limiting curve. The construction also yields a refined modulation law describing the $O(|\log \varepsilon|^{-1})$ corrections to the filament motion.
 
-The vortex W and its linearised operator
+### Formal statements in Lean
 
-    L_W[φ] = Δφ + (1 − |W|²) φ − 2 Re(W̄ φ) W
-
-are treated in [GLSolvability](https://github.com/rjuneman/GLSolvability), which proves:
-
-- **Existence and uniqueness** of the profile w, and w(r) > 0 for r > 0, so that W vanishes only at the origin.
-- **Nondegeneracy:** every bounded solution of L\_W[φ] = 0 is a real linear combination of iW, ∂\_{x₁}W and ∂\_{x₂}W.
-- **Solvability** of L\_W[φ] = h in weighted norms, with and without orthogonality conditions on h (del Pino, Juneman and
-  Musso, [arXiv:2410.12646](https://arxiv.org/abs/2410.12646)).
-
-The present proof uses GLSolvability to construct the solution near the filament, where L\_W is the leading part of the
-linearised equation in the normal planes.
-
-### The statements in Lean
-
-These are the two theorems of [`GPChallenge.lean`](GPChallenge.lean), preceded by the two definitions that contain the
-conclusions of Theorem 1: `FilamentFamily` lists the objects that are constructed, and `HasFilament` their properties.
-All are verbatim except for shortened docstrings. The file contains every definition the statements use. The proofs are
-left as `sorry` there; [`GPSolution.lean`](GPSolution.lean) repeats the file with the proofs.
+Below are the two core structures of [`GPChallenge.lean`](GPChallenge.lean)—`FilamentFamily` (the constructed objects) and `HasFilament` (the conclusions of Theorem 1)—followed by the two main theorems, reproduced verbatim apart from shortened docstrings:
 
 ```lean
 /-- The objects constructed in Theorem 1 for each `ε`: the solution `u_ε(x, t)`, the filament
@@ -123,40 +104,30 @@ theorem vortex_filament_refined (L T : ℝ) (γ₀ : ℝ → ℝ → ℝ³) (hγ
             sobolevNorm L q (fun s ↦ F.γ ε s t - γ₁ ε s t) ≤ Cq * ε * |Real.log ε| ^ bq
 ```
 
-Here `ℝ²` and `ℝ³` are `EuclideanSpace ℝ (Fin 2)` and `EuclideanSpace ℝ (Fin 3)`, and:
+Here `ℝ²` and `ℝ³` abbreviate `EuclideanSpace ℝ (Fin 2)` and `EuclideanSpace ℝ (Fin 3)`.
 
-- `IsAdmissibleFlow L T γ₀`: γ₀ is a smooth family of embedded closed curves of length L > 0, parametrised by arclength,
-  that moves by the binormal flow for 0 ≤ t ≤ T, with T > 0.
-- `IsUniformTubeRadius L T γ₀ ρ₀`: at each time, every point within distance ρ₀ of the curve has a unique orthogonal
-  projection onto it. Every admissible flow has such a radius, which is proved in the library.
-- `IsVortexProfile w`: w is the profile of the degree-one vortex.
-- `HasFilament L T γ₀ ρ₀ w C ε₀ F`: for 0 < ε < ε₀, u_ε is a smooth finite-energy solution and γ_ε a smooth family of
-  embedded closed curves. Within distance ρ₀/2 of γ₀, the zeros of u_ε are exactly the points of γ_ε, they have degree
-  one, and the Hausdorff distance between γ_ε and γ₀ is at most C/|log ε|. As ε → 0, u_ε converges to the vortex W near
-  γ_ε, after rescaling by ε and up to the phase factor e^{iβ_ε}. Away from γ₀, |u_ε| converges to 1 and the phase
-  gradient of u_ε to the Biot–Savart field of γ₀.
-- `F.normalSlice ε s t` is u_ε on the normal plane at γ_ε(s, t), in the coordinates given by e₁ and e₂.
-  `F.coreError w ε s t` is the difference between this function, rescaled by ε, and e^{iβ_ε(s, t)} W.
-- `SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a ε)`: the curve γ₁ starts at the initial curve of γ₀ and moves by the binormal
-  flow with explicit corrections of relative order 1/|log ε|. The function a is a tangential velocity that keeps the
-  parametrisation at constant speed.
-- `sobolevNorm L q` is the norm of the Sobolev space H^q for functions of period L.
+**Hypotheses.**
+- `IsAdmissibleFlow L T γ₀`: $\gamma_0$ is a smooth family of embedded closed curves of length $L > 0$, parametrised by arclength, solving the binormal flow on $[0, T]$ with $T > 0$.
+- `IsUniformTubeRadius L T γ₀ ρ₀`: at every time $t \in [0, T]$, each point within distance $\rho_0$ of $\gamma_0(\cdot, t)$ has a unique orthogonal projection onto the curve.
+- `IsVortexProfile w`: $w$ is the radial profile of the degree-one planar Ginzburg–Landau vortex.
 
-### How the statements relate to the paper
+To keep [`GPChallenge.lean`](GPChallenge.lean) independent of the proof library and `GLSolvability`, both `ρ₀` and `w` are passed as hypotheses rather than constructed in the statement file. Neither assumption is vacuous: existence of a uniform tubular radius for every admissible flow is proved in `GPFilament`, and existence and uniqueness of `w` are proved in `GLSolvability`.
 
-- `vortex_filament` is Theorem 1 of the paper. It holds for every tube radius ρ₀ and every profile w with the properties
-  above. Such a radius always exists, and w exists and is unique.
-- `vortex_filament_refined` states as a theorem the refined motion law that the paper gives in its introduction and at
-  the end of Section 9.
-- The other three theorems of the paper are proved in the library: Theorem 2 (`corrected_curve`), Theorem 3
-  (`arbitrary_approximation`) and Theorem 4 (`linear_estimate_mild`). Theorem 3 differs in one respect: the paper has one
-  construction that depends smoothly on the initial curve, for all initial curves near a given one. Here this dependence
-  is proved for families of initial curves (`stage_variations_neighbourhood`), and each family has its own construction.
-  The main results do not use it.
-- The formalisation found three errors in the paper, two in proofs and one in an estimate of Lemma 5.4. None of them
-  affects Theorems 1–4 or the refined motion law.
+**Conclusions.**
+The structure `HasFilament` asserts the following, the first two points for every $0 < \varepsilon < \varepsilon_0$ and the last two in the limit $\varepsilon \to 0$:
+- `u ε` is a smooth finite-energy solution of Gross–Pitaevskii (`solution`), `γ ε` is a smooth family of embedded closed curves (`embedded`) equipped with an oriented orthonormal normal frame `(e₁ ε, e₂ ε)` (`frame`), and `β ε` is an $L$-periodic phase along the filament (`periodic_phase`).
+- Within distance $\rho_0 / 2$ of $\gamma_0(\cdot, t)$, the zero set of `u ε (·, t)` is precisely the curve `γ ε (·, t)` (`zero_set`), its Hausdorff distance to $\gamma_0(\cdot, t)$ is at most $C / |\log \varepsilon|$ (`hausdorffDist_le`), and each normal slice `F.normalSlice ε s t` (the restriction of $u_\varepsilon$ to the normal plane at $\gamma_\varepsilon(s, t)$ spanned by $e_1, e_2$) has a degree-one zero at the origin (`degree`).
+- Near the filament (`core_limit`), the $\varepsilon$-rescaled normal slice converges in $C^1$ on balls of any radius $R > 0$ to $e^{i \beta_\varepsilon(s, t)} W$, uniformly in $s$ and $t$, measured by `F.coreError`.
+- Away from the limiting filament (`exterior_limit`), on every compact subset $D \subset \mathbb{R}^3 \times [0, T]$ disjoint from $\gamma_0$, $u_\varepsilon$ is non-vanishing for small $\varepsilon$, $|u_\varepsilon| \to 1$, and its phase gradient converges uniformly to the Biot–Savart field of $\gamma_0$.
 
-[`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md) gives the details.
+In `vortex_filament_refined`, `SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a ε)` states that $\gamma_1(\varepsilon)$ starts from $\gamma_0(\cdot, 0)$ and evolves by the binormal flow with explicit corrections of relative order $|\log \varepsilon|^{-1}$, with tangential velocity $a(\varepsilon)$ maintaining constant-speed parametrisation. The bound in `sobolevNorm L q` (the $H^q$ norm for $L$-periodic functions) then pins $\gamma_\varepsilon$ to $\gamma_1(\varepsilon)$ up to $O(\varepsilon |\log \varepsilon|^{b_q})$.
+
+### Relation to the paper and `GLSolvability`
+
+- **Main results:** `vortex_filament` formalises Theorem 1 of the paper, and `vortex_filament_refined` packages as a standalone theorem the refined modulation law stated in the introduction and at the end of Section 9.
+- **Intermediate theorems:** Theorems 2, 3, and 4 of the paper are all proved in the library as `corrected_curve`, `arbitrary_approximation`, and `linear_estimate_mild`. Theorem 3 differs in one respect: the paper builds a single approximation depending smoothly on all initial curves in a neighbourhood of a given one, whereas the formalisation proves smooth dependence along families of initial curves (`stage_variations_neighbourhood`), with a construction for each family. Neither main theorem depends on this part of Theorem 3.
+- **Dependency on `GLSolvability`:** Near the filament, the leading part of the linearised equation in the normal planes is governed by the linearised Ginzburg–Landau operator $L_W[\phi] = \Delta \phi + (1 - |W|^2)\phi - 2 \mathop{\mathrm{Re}}(\overline{W}\phi) \thinspace W$. The external library [GLSolvability](https://github.com/rjuneman/GLSolvability) proves the existence and uniqueness of $w$, its positivity for $r > 0$, the nondegeneracy of $L_W$ (its bounded kernel is spanned over $\mathbb{R}$ by $iW$, $\partial_{x_1} W$, and $\partial_{x_2} W$), and, formalising [arXiv:2410.12646](https://arxiv.org/abs/2410.12646) (del Pino, Juneman, Musso), the solvability of the linearised equation in weighted spaces with and without orthogonality conditions.
+- **Errata found during formalisation:** The formalisation uncovered three errors in the paper—two in proofs and one in an estimate of Lemma 5.4. None affects Theorems 1–4 or the refined motion law. See [`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md) for details.
 
 ## Files
 
