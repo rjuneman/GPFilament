@@ -166,23 +166,59 @@ Here `ℝ²` and `ℝ³` are `EuclideanSpace ℝ (Fin 2)` and `EuclideanSpace �
 - [`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md): errors found in the paper, and where the
   formalisation differs from it.
 
-## How to check the statements
+## How to verify
 
-The project uses Lean 4 and Mathlib at version v4.37.0. With git and [elan](https://github.com/leanprover/elan)
-installed, run `lake exe cache get` and then `lake build`. The only warnings should be two `declaration uses 'sorry'`,
-one for each theorem.
+You need git and [elan](https://github.com/leanprover/elan), which installs the Lean version pinned in
+[`lean-toolchain`](lean-toolchain) (v4.37.0). In a clone of this repository:
 
-## How to check the proofs
+```bash
+lake exe cache get                              # download Mathlib's prebuilt files (Mathlib v4.37.0)
+lake build                                      # build GPChallenge.lean, the two statements
+lake build GPFilament GPSignatures GPSolution   # build the library and the proofs: Lean checks every proof
+```
 
-On Linux, with Bash, Python 3 and the GNU command-line tools, run
-`lake build GPFilament GPSignatures GPChallenge GPSolution`, then `scripts/check_statements.sh` and
-`scripts/check_axioms.sh`. The first script compares the library and `GPSolution.lean` with `GPChallenge.lean`, term by
-term. The second checks that every declaration of `GPFilament`, `GPSignatures` and `GPSolution`, with everything it uses,
-depends only on the axioms `propext`, `Classical.choice` and `Quot.sound`.
+`lake build` prints two `declaration uses 'sorry'` warnings, one for each theorem of `GPChallenge.lean`; this is by
+design. The third command should print no warnings. It compiles GLSolvability and this library from source. With Mathlib,
+the compiled files take about 18 GB of disk space.
 
-[`comparator.json`](comparator.json) is the configuration for Lean's own comparator (`lake comparator`), an independent check
-of the two theorems. The workflow [`comparator.yml`](.github/workflows/comparator.yml) runs it on GitHub
-when it is started by hand.
+To check the proofs, run the following on Linux, with Bash, Python 3 and the GNU command-line tools:
+
+```bash
+./scripts/check_axioms.sh
+```
+
+It checks that every declaration of `GPFilament`, `GPSignatures` and `GPSolution`, with everything it uses, depends only
+on Lean's three standard axioms; in particular, no proof uses `sorry`. It also checks that `GPSolution.lean` proves both
+theorems. The expected report is
+
+```text
+OK: 34992 declarations in 1692 modules use only [Quot.sound,
+ Classical.choice,
+ propext]; 105 proved nodes have a signature
+```
+
+where the nodes are the steps of the [blueprint](notes/BLUEPRINT.md). Then
+
+```bash
+./scripts/check_statements.sh
+```
+
+checks that the library and `GPSolution.lean` agree with `GPChallenge.lean`, term by term, and that `GPChallenge.lean`
+matches its recorded SHA-256 hash ([`GPChallenge.lean.sha256`](GPChallenge.lean.sha256)).
+
+On every change, continuous integration checks this hash and the structure of the blueprint, and builds
+`GPChallenge.lean` ([workflow](.github/workflows/build-project.yml)). It does not build the proofs; the comparator does.
+
+### Comparator
+
+[`GPSolution.lean`](GPSolution.lean) repeats the definitions and statements of [`GPChallenge.lean`](GPChallenge.lean),
+imports the library, and proves each theorem from it. Lean's comparator (`lake comparator`, part of Lean since v4.35.0),
+configured by [`comparator.json`](comparator.json), checks that the two files state the same theorems about the same
+definitions, that the proofs use only the standard axioms, and that the Lean kernel accepts them.
+
+It runs in a separate workflow, [`comparator.yml`](.github/workflows/comparator.yml), started by hand. The workflow uses
+a fresh GitHub runner, on which nothing of this project has been compiled, and compiles the library from scratch in a
+sandbox. The downloaded Mathlib cache is trusted.
 
 ## How this was made
 
