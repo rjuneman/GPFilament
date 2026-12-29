@@ -4456,12 +4456,31 @@ theorem uniform_growth {w : ℝ → ℝ} (hw : IsVortexProfile w) (K : ℝ) (P :
       ∃ ε₀ ∈ Ioc 0 ε₁, ∃ C, GPFilament.HasStageLinearBound T Λ C ε₀ D :=
   GPFilament.uniform_growth hw K P
 
-/-- L18 (Theorem 4 of the paper): the approximations of every order can be taken with one rate `Λ` in the linear estimate. -/
+/-- L18, for smooth solutions: the approximations of every order can be taken with one rate `Λ` in the linear estimate. The main theorems use this version
+through `linear_estimate_of_growth`; Theorem 4 of the paper, with general forcings, is `linear_estimate_mild`. -/
 theorem linear_estimate {L T : ℝ} {γ₀ : ℝ → ℝ → ℝ³} (hγ₀ : GPFilament.IsAdmissibleFlow L T γ₀) {w : ℝ → ℝ} (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
     ∃ Λ ≥ 0, ∀ (N : ℕ) (M : ℝ), ∃ (δ B ε₀ : ℝ) (P : ℕ) (D : ℝ → GPFilament.TerminalStage) (γ₁ : ℝ → ℝ → ℝ → ℝ³) (a : ℝ → ℝ → ℝ → ℝ), 0 < δ ∧ δ < r ∧ 0 < ε₀ ∧
       GPFilament.IsConstruction L T γ₀ w N M B P ε₀ D ∧ GPFilament.HasStageLinearBound T Λ B ε₀ D ∧ ∀ ε ∈ Ioo 0 ε₀, GPFilament.SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a ε) ∧
         ∀ t ∈ Icc 0 T, GPFilament.sobolevNorm L N (fun s ↦ (D ε).Γ s t - γ₁ ε s t) ≤ B * ε * |Real.log ε| ^ P :=
   GPFilament.linear_estimate hγ₀ hw hr
+
+/-- L18: the estimate of Theorem 4 for general forcings about the rescaled approximation, meant for `T > 0` and `ε₀ ≤ 1`. -/
+theorem hasStageMildBound (T Λ C ε₀ : ℝ) (D : ℝ → GPFilament.TerminalStage) : GPFilament.HasStageMildBound T Λ C ε₀ D ↔
+    ∀ ε ∈ Ioo 0 ε₀, ∀ (F : ℝ → H^{1}(ℝ³)) (S : ℝ), AEStronglyMeasurable F (volume.restrict (Icc 0 T)) →
+      (∀ᵐ t ∂volume.restrict (Icc 0 T), ‖F t‖ ≤ S) →
+        ∃ Φ : ℝ → H^{1}(ℝ³), ContinuousOn Φ (Icc 0 T) ∧
+          GPFilament.IsMildSolution (ε ^ 2 * |Real.log ε|) T (fun X t ↦ 1 - 2 * ‖(D ε).U (ε • X) t‖ ^ 2) (fun X t ↦ -(D ε).U (ε • X) t ^ 2) F Φ ∧
+          (∀ t ∈ Icc 0 T, ‖Φ t‖ ≤ C * ε ^ (-(4 + Λ * T)) * S) ∧
+          ∀ Ψ : ℝ → H^{1}(ℝ³), ContinuousOn Ψ (Icc 0 T) →
+            GPFilament.IsMildSolution (ε ^ 2 * |Real.log ε|) T (fun X t ↦ 1 - 2 * ‖(D ε).U (ε • X) t‖ ^ 2) (fun X t ↦ -(D ε).U (ε • X) t ^ 2) F Ψ →
+              EqOn Ψ Φ (Icc 0 T) := Iff.rfl
+
+/-- L18 (Theorem 4 of the paper): the approximations of every order can be taken with one rate `Λ` and one constant `C` in the linear estimate for general forcings. -/
+theorem linear_estimate_mild {L T : ℝ} {γ₀ : ℝ → ℝ → ℝ³} (hγ₀ : GPFilament.IsAdmissibleFlow L T γ₀) {w : ℝ → ℝ} (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
+    ∃ Λ > 0, ∃ C > 0, ∀ (N : ℕ) (M : ℝ), ∃ (δ B ε₀ : ℝ) (P : ℕ) (D : ℝ → GPFilament.TerminalStage) (γ₁ : ℝ → ℝ → ℝ → ℝ³) (a : ℝ → ℝ → ℝ → ℝ), 0 < δ ∧ δ < r ∧ 0 < ε₀ ∧ ε₀ ≤ Real.exp (-1) ∧
+      GPFilament.IsConstruction L T γ₀ w N M B P ε₀ D ∧ GPFilament.HasStageMildBound T Λ C ε₀ D ∧ ∀ ε ∈ Ioo 0 ε₀, GPFilament.SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a ε) ∧
+        ∀ t ∈ Icc 0 T, GPFilament.sobolevNorm L N (fun s ↦ (D ε).Γ s t - γ₁ ε s t) ≤ B * ε * |Real.log ε| ^ P :=
+  GPFilament.linear_estimate_mild hγ₀ hw hr
 
 /-- F10: the refined motion law. -/
 theorem vortex_filament_refined (L T : ℝ) (γ₀ : ℝ → ℝ → ℝ³) (hγ₀ : GPFilament.IsAdmissibleFlow L T γ₀) (ρ₀ : ℝ) (hρ₀ : GPFilament.IsUniformTubeRadius L T γ₀ ρ₀) (w : ℝ → ℝ) (hw : IsVortexProfile w) (q : ℕ) :

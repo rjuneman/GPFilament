@@ -79,7 +79,8 @@ theorem linear_estimate_of_growth {L T : ℝ} {γ₀ : ℝ → ℝ → ℝ³} (h
     refine ⟨hLaw, fun t ht ↦ (hClose t ht).trans ?_⟩
     exact mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right hBA hε.1.le) (pow_nonneg (abs_nonneg _) _)
 
-/-- L18 (Theorem 4 of the paper): the approximations of every order can be taken with one rate `Λ` in the linear estimate. -/
+/-- L18, for smooth solutions: the approximations of every order can be taken with one rate `Λ` in the linear estimate. The main theorems use this version
+through `linear_estimate_of_growth`; Theorem 4 of the paper, with general forcings, is `linear_estimate_mild`. -/
 theorem linear_estimate {L T : ℝ} {γ₀ : ℝ → ℝ → ℝ³} (hγ₀ : IsAdmissibleFlow L T γ₀) {w : ℝ → ℝ} (hw : IsVortexProfile w) {r : ℝ} (hr : 0 < r) :
     ∃ Λ ≥ 0, ∀ (N : ℕ) (M : ℝ), ∃ (δ B ε₀ : ℝ) (P : ℕ) (D : ℝ → TerminalStage) (γ₁ : ℝ → ℝ → ℝ → ℝ³) (a : ℝ → ℝ → ℝ → ℝ), 0 < δ ∧ δ < r ∧ 0 < ε₀ ∧
       IsConstruction L T γ₀ w N M B P ε₀ D ∧ HasStageLinearBound T Λ B ε₀ D ∧ ∀ ε ∈ Ioo 0 ε₀, SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a ε) ∧

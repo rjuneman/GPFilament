@@ -1350,6 +1350,7 @@ public import GPFilament.Linear.LiftTimeSupport
 public import GPFilament.Linear.LiftTube
 public import GPFilament.Linear.Linear
 public import GPFilament.Linear.LinearEstimate
+public import GPFilament.Linear.LinearEstimateMild
 public import GPFilament.Linear.Moving
 public import GPFilament.Linear.MovingBalance
 public import GPFilament.Linear.MovingCalculus
