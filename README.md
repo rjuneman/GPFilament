@@ -68,9 +68,8 @@ linearised equation in the normal planes.
 
 These are the two theorems of [`GPChallenge.lean`](GPChallenge.lean), preceded by the two definitions that contain the
 conclusions of Theorem 1: `FilamentFamily` lists the objects that are constructed, and `HasFilament` their properties.
-All are verbatim except for shortened docstrings. The file imports only Mathlib and contains every definition the
-statements use. The proofs are left as `sorry` there; [`GPSolution.lean`](GPSolution.lean) repeats the file with the
-proofs.
+All are verbatim except for shortened docstrings. The file contains every definition the statements use. The proofs are
+left as `sorry` there; [`GPSolution.lean`](GPSolution.lean) repeats the file with the proofs.
 
 ```lean
 /-- The objects constructed in Theorem 1 for each `ε`: the solution `u_ε(x, t)`, the filament
@@ -139,6 +138,17 @@ Here `ℝ²` and `ℝ³` are `EuclideanSpace ℝ (Fin 2)` and `EuclideanSpace �
   parametrisation at constant speed.
 - `sobolevNorm L q` is the norm of the Sobolev space H^q for functions of period L.
 
+### How the statements relate to the paper
+
+- `vortex_filament` is Theorem 1 of the paper. It holds for every tube radius ρ₀ and every profile w with the properties
+  above. Such a radius always exists, and w exists and is unique.
+- `vortex_filament_refined` states as a theorem the refined motion law that the paper gives in its introduction and at
+  the end of Section 9.
+- The formalisation found three errors in the paper, two in proofs and one in an estimate of Lemma 5.4. None of them
+  affects Theorems 1–4 or the refined motion law.
+
+[`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md) gives the details.
+
 ## Files
 
 - [`GPChallenge.lean`](GPChallenge.lean): the two statements and every definition they use. It imports only Mathlib.
@@ -158,8 +168,9 @@ Here `ℝ²` and `ℝ³` are `EuclideanSpace ℝ (Fin 2)` and `EuclideanSpace �
 
 ## How to check the statements
 
-With git and [elan](https://github.com/leanprover/elan) installed, run `lake exe cache get` and then `lake build`. The
-only warnings should be two `declaration uses 'sorry'`, one for each theorem.
+The project uses Lean 4 and Mathlib at version v4.37.0. With git and [elan](https://github.com/leanprover/elan)
+installed, run `lake exe cache get` and then `lake build`. The only warnings should be two `declaration uses 'sorry'`,
+one for each theorem.
 
 ## How to check the proofs
 
@@ -178,3 +189,7 @@ when it is started by hand.
 The first drafts of the statements and the blueprint were written by OpenAI Codex. The author then revised them with
 Claude, approving each change. Most of the Lean proofs were written by OpenAI Codex and reviewed by Claude, and the rest
 were written by Claude.
+
+## License
+
+This repository is released under the Apache License 2.0; see [`LICENSE`](LICENSE).
