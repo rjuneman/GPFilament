@@ -10,8 +10,9 @@ This repository is a [Lean 4](https://lean-lang.org) formalisation of
 
 In particular, the repository formalises the construction of smooth Gross–Pitaevskii solutions whose degree-one vortex
 filaments follow a given binormal flow, together with a refined law for the filament motion. The formal statements of
-both results are contained in [`GPChallenge.lean`](GPChallenge.lean), which imports only Mathlib. The proofs are
-provided by [`GPSolution.lean`](GPSolution.lean).
+both results are contained in [`GPChallenge.lean`](GPChallenge.lean), which imports only Mathlib. The proofs are in the
+library [`GPFilament/`](GPFilament); [`GPSolution.lean`](GPSolution.lean) uses it to prove both theorems exactly as
+stated in `GPChallenge.lean`.
 
 The proofs are complete: nothing is left as `sorry`, and nothing is assumed beyond Lean's three standard axioms
 (`propext`, `Classical.choice` and `Quot.sound`). Apart from Mathlib, the only import is
@@ -160,7 +161,7 @@ Here `ℝ²` and `ℝ³` are `EuclideanSpace ℝ (Fin 2)` and `EuclideanSpace �
 ## Files
 
 - [`GPChallenge.lean`](GPChallenge.lean): the two statements and every definition they use. It imports only Mathlib.
-- [`GPSolution.lean`](GPSolution.lean): the same definitions and statements, with proofs.
+- [`GPSolution.lean`](GPSolution.lean): the same definitions and statements, with each theorem proved from the library.
 - [`GPFilament/`](GPFilament): the library with the proofs. It has 1,692 files and about 297,000 lines of Lean, including
   comments and blank lines. The proofs of the two main results use declarations from 1,435 of these files, with about
   253,000 lines. The other files prove further parts of the paper, mainly how the approximations of Theorem 3 depend on
