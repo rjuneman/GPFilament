@@ -54,7 +54,7 @@ The vortex W and its linearised operator
 
     L_W[φ] = Δφ + (1 − |W|²) φ − 2 Re(W̄ φ) W
 
-are treated in an earlier Lean formalisation, [GLSolvability](https://github.com/rjuneman/GLSolvability), which proves:
+are treated in [GLSolvability](https://github.com/rjuneman/GLSolvability), which proves:
 
 - **Existence and uniqueness** of the profile w, and w(r) > 0 for r > 0, so that W vanishes only at the origin.
 - **Nondegeneracy:** every bounded solution of L\_W[φ] = 0 is a real linear combination of iW, ∂\_{x₁}W and ∂\_{x₂}W.
@@ -144,6 +144,11 @@ Here `ℝ²` and `ℝ³` are `EuclideanSpace ℝ (Fin 2)` and `EuclideanSpace �
   above. Such a radius always exists, and w exists and is unique.
 - `vortex_filament_refined` states as a theorem the refined motion law that the paper gives in its introduction and at
   the end of Section 9.
+- The other three theorems of the paper are proved in the library: Theorem 2 (`corrected_curve`), Theorem 3
+  (`arbitrary_approximation`) and Theorem 4 (`linear_estimate_mild`). Theorem 3 differs in one respect: the paper has one
+  construction that depends smoothly on the initial curve, for all initial curves near a given one. Here this dependence
+  is proved for families of initial curves (`stage_variations_neighbourhood`), and each family has its own construction.
+  The main results do not use it.
 - The formalisation found three errors in the paper, two in proofs and one in an estimate of Lemma 5.4. None of them
   affects Theorems 1–4 or the refined motion law.
 
