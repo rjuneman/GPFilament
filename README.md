@@ -7,28 +7,137 @@ This repository is a [Lean 4](https://lean-lang.org) formalisation of
 
 **Author:** Rowan Juneman.
 
-**Status.** Both main results are proved. [`GPSolution.lean`](GPSolution.lean) repeats
-[`GPChallenge.lean`](GPChallenge.lean) with the proofs, which come from the library `GPFilament`; in `GPChallenge.lean`
-itself, which only states the results, the proofs stay `sorry`. All 105 steps of the [blueprint](notes/BLUEPRINT.md) are
-proved. Where the formalisation differs from the paper is recorded in
-[`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md). In particular, the approximations of Theorem 3 of
-the paper depend smoothly on the initial curve along families of initial curves, each family with its own construction;
-the paper has one construction for all initial curves nearby. The main results do not need this dependence.
-
 ## The results
 
 - `vortex_filament` (Theorem 1 of the paper): given a smooth embedded closed binormal flow on a finite time interval,
-  there are smooth finite-energy solutions of the three-dimensional Gross–Pitaevskii equation whose vortex filaments
-  converge to it.
+  there are smooth finite-energy solutions of the three-dimensional Gross–Pitaevskii equation whose degree-one vortex
+  filaments converge to the prescribed flow.
 - `vortex_filament_refined`: for any integer q ≥ 0, the solutions can be chosen so that their filaments follow a
   corrected binormal flow up to an error O(ε |log ε|^b) in the Sobolev space H^q.
+
+## Background and formal statements
+
+### The problem
+
+For a small parameter ε > 0, we consider the three-dimensional Gross–Pitaevskii equation
+
+    i |log ε| ∂ₜu + Δu + ε⁻² (1 − |u|²) u = 0,   x ∈ ℝ³,  0 ≤ t ≤ T,
+
+for a complex-valued function u(x, t). This equation is a model for superfluids and Bose–Einstein condensates. A vortex
+filament is a curve along which u vanishes and around which its phase has nonzero degree. The vortex filament conjecture
+predicts that, as ε → 0, a filament moves to leading order by the binormal flow
+
+    ∂ₜγ = ∂ₛγ × ∂ₛₛγ,   |∂ₛγ| = 1,
+
+as long as it remains smooth and separated from other filaments.
+
+The paper proves one form of this conjecture. Given a smooth binormal flow of embedded closed curves on [0, T], it
+constructs solutions with a single filament of degree one, which converges uniformly to the given flow as ε → 0. At
+distances of order ε from the filament, the solution is close, up to a phase factor, to the degree-one Ginzburg–Landau
+vortex W = w(r) e^{iθ} in the plane normal to the filament. This vortex solves
+
+    ΔW + (1 − |W|²) W = 0  in ℝ²,   w(0) = 0,   w(r) → 1  (r → ∞).
+
+### Results from GLSolvability
+
+The vortex W and its linearised operator
+
+    L_W[φ] = Δφ + (1 − |W|²) φ − 2 Re(W̄ φ) W
+
+are treated in an earlier Lean formalisation, [GLSolvability](https://github.com/rjuneman/GLSolvability), which proves:
+
+- **Existence and uniqueness** of the profile w, and w(r) > 0 for r > 0, so that W vanishes only at the origin.
+- **Nondegeneracy:** every bounded solution of L\_W[φ] = 0 is a real linear combination of iW, ∂\_{x₁}W and ∂\_{x₂}W.
+- **Solvability** of L\_W[φ] = h in weighted norms, with and without orthogonality conditions on h (del Pino, Juneman and
+  Musso, [arXiv:2410.12646](https://arxiv.org/abs/2410.12646)).
+
+The present proof uses GLSolvability to construct the solution near the filament, where L\_W is the leading part of the
+linearised equation in the normal planes.
+
+### The statements in Lean
+
+These are the two theorems of [`GPChallenge.lean`](GPChallenge.lean), preceded by the two definitions that contain the
+conclusions of Theorem 1: `FilamentFamily` lists the objects that are constructed, and `HasFilament` their properties.
+All are verbatim except for shortened docstrings. The file imports only Mathlib and contains every definition the
+statements use. The proofs are left as `sorry` there; [`GPSolution.lean`](GPSolution.lean) repeats the file with the
+proofs.
+
+```lean
+/-- The objects constructed in Theorem 1 for each `ε`: the solution `u_ε(x, t)`, the filament
+`γ_ε(s, t)`, the normal frame `(e₁(s, t), e₂(s, t))` along it and the phase `β_ε(s, t)`. -/
+structure FilamentFamily where
+  u : ℝ → ℝ³ → ℝ → ℂ
+  γ : ℝ → ℝ → ℝ → ℝ³
+  e₁ : ℝ → ℝ → ℝ → ℝ³
+  e₂ : ℝ → ℝ → ℝ → ℝ³
+  β : ℝ → ℝ → ℝ → ℝ
+
+/-- The conclusions of Theorem 1 for the family `F`. -/
+structure HasFilament (L T : ℝ) (γ₀ : ℝ → ℝ → ℝ³) (ρ₀ : ℝ) (w : ℝ → ℝ) (C ε₀ : ℝ)
+    (F : FilamentFamily) : Prop where
+  solution : ∀ ε ∈ Ioo 0 ε₀, IsFiniteEnergySolution ε T (F.u ε)
+  embedded : ∀ ε ∈ Ioo 0 ε₀, IsEmbeddedFamily L T (F.γ ε)
+  frame : ∀ ε ∈ Ioo 0 ε₀, IsOrientedNormalFrame L T (F.γ ε) (F.e₁ ε) (F.e₂ ε)
+  periodic_phase : ∀ ε ∈ Ioo 0 ε₀, ∀ t ∈ Icc 0 T, Function.Periodic (F.β ε · t) L
+  zero_set : ∀ ε ∈ Ioo 0 ε₀, ∀ t ∈ Icc 0 T,
+    {x : ℝ³ | Metric.infDist x (range (γ₀ · t)) < ρ₀ / 2 ∧ F.u ε x t = 0} = range (F.γ ε · t)
+  hausdorffDist_le : ∀ ε ∈ Ioo 0 ε₀, ∀ t ∈ Icc 0 T,
+    Metric.hausdorffDist (range (F.γ ε · t)) (range (γ₀ · t)) ≤ C / |Real.log ε|
+  degree : ∀ ε ∈ Ioo 0 ε₀, ∀ t ∈ Icc 0 T, ∀ s : ℝ, HasDegreeOneZero (F.normalSlice ε s t)
+  core_limit : ∀ R : ℝ, 0 < R → ∀ η : ℝ, 0 < η → ∀ᶠ ε in 𝓝[>] (0 : ℝ),
+    ∀ t ∈ Icc 0 T, ∀ s : ℝ, ∀ y : ℝ², ‖y‖ ≤ R →
+      ‖F.coreError w ε s t y‖ + ‖fderiv ℝ (F.coreError w ε s t) y‖ < η
+  exterior_limit : ∀ D : Set (ℝ³ × ℝ), IsCompact D →
+    (∀ p ∈ D, p.2 ∈ Icc 0 T ∧ p.1 ∉ range (γ₀ · p.2)) → ∀ η : ℝ, 0 < η →
+    ∀ᶠ ε in 𝓝[>] (0 : ℝ), ∀ p ∈ D, F.u ε p.1 p.2 ≠ 0 ∧ |‖F.u ε p.1 p.2‖ - 1|
+      + ‖phaseGradient (F.u ε · p.2) p.1 - biotSavart L γ₀ p.1 p.2‖ < η
+
+/-- **Theorem 1** of the paper. -/
+theorem vortex_filament (L T : ℝ) (γ₀ : ℝ → ℝ → ℝ³) (hγ₀ : IsAdmissibleFlow L T γ₀)
+    (ρ₀ : ℝ) (hρ₀ : IsUniformTubeRadius L T γ₀ ρ₀) (w : ℝ → ℝ) (hw : IsVortexProfile w) :
+    ∃ (C ε₀ : ℝ) (F : FilamentFamily), 0 < C ∧ 0 < ε₀ ∧ ε₀ < Real.exp (-2) ∧
+      HasFilament L T γ₀ ρ₀ w C ε₀ F
+
+/-- **The refined motion law** of the paper. -/
+theorem vortex_filament_refined (L T : ℝ) (γ₀ : ℝ → ℝ → ℝ³) (hγ₀ : IsAdmissibleFlow L T γ₀)
+    (ρ₀ : ℝ) (hρ₀ : IsUniformTubeRadius L T γ₀ ρ₀) (w : ℝ → ℝ) (hw : IsVortexProfile w) (q : ℕ) :
+    ∃ (C ε₀ : ℝ) (F : FilamentFamily), 0 < C ∧ 0 < ε₀ ∧ ε₀ < Real.exp (-2) ∧
+      HasFilament L T γ₀ ρ₀ w C ε₀ F ∧
+      ∃ (δ Cq bq : ℝ) (γ₁ : ℝ → ℝ → ℝ → ℝ³) (a : ℝ → ℝ → ℝ → ℝ),
+        0 < δ ∧ δ < ρ₀ / 2 ∧ 0 < Cq ∧ 0 ≤ bq ∧ ∀ ε ∈ Ioo 0 ε₀,
+          SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a ε) ∧
+          ∀ t ∈ Icc 0 T,
+            sobolevNorm L q (fun s ↦ F.γ ε s t - γ₁ ε s t) ≤ Cq * ε * |Real.log ε| ^ bq
+```
+
+Here `ℝ²` and `ℝ³` are `EuclideanSpace ℝ (Fin 2)` and `EuclideanSpace ℝ (Fin 3)`, and:
+
+- `IsAdmissibleFlow L T γ₀`: γ₀ is a smooth family of embedded closed curves of length L > 0, parametrised by arclength,
+  that moves by the binormal flow for 0 ≤ t ≤ T, with T > 0.
+- `IsUniformTubeRadius L T γ₀ ρ₀`: at each time, every point within distance ρ₀ of the curve has a unique orthogonal
+  projection onto it. Every admissible flow has such a radius, which is proved in the library.
+- `IsVortexProfile w`: w is the profile of the degree-one vortex.
+- `HasFilament L T γ₀ ρ₀ w C ε₀ F`: for 0 < ε < ε₀, u_ε is a smooth finite-energy solution and γ_ε a smooth family of
+  embedded closed curves. Within distance ρ₀/2 of γ₀, the zeros of u_ε are exactly the points of γ_ε, they have degree
+  one, and the Hausdorff distance between γ_ε and γ₀ is at most C/|log ε|. As ε → 0, u_ε converges to the vortex W near
+  γ_ε, after rescaling by ε and up to the phase factor e^{iβ_ε}. Away from γ₀, |u_ε| converges to 1 and the phase
+  gradient of u_ε to the Biot–Savart field of γ₀.
+- `F.normalSlice ε s t` is u_ε on the normal plane at γ_ε(s, t), in the coordinates given by e₁ and e₂.
+  `F.coreError w ε s t` is the difference between this function, rescaled by ε, and e^{iβ_ε(s, t)} W.
+- `SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a ε)`: the curve γ₁ starts at the initial curve of γ₀ and moves by the binormal
+  flow with explicit corrections of relative order 1/|log ε|. The function a is a tangential velocity that keeps the
+  parametrisation at constant speed.
+- `sobolevNorm L q` is the norm of the Sobolev space H^q for functions of period L.
 
 ## Files
 
 - [`GPChallenge.lean`](GPChallenge.lean): the two statements and every definition they use. It imports only Mathlib.
 - [`GPSolution.lean`](GPSolution.lean): the same definitions and statements, with proofs.
-- [`GPFilament/`](GPFilament): the library with the proofs. [`GPSignatures.lean`](GPSignatures.lean) repeats the main
-  statement of each step.
+- [`GPFilament/`](GPFilament): the library with the proofs. It has 1,692 files and about 297,000 lines of Lean, including
+  comments and blank lines. The proofs of the two main results use declarations from 1,435 of these files, with about
+  253,000 lines. The other files prove further parts of the paper, mainly how the approximations of Theorem 3 depend on
+  the initial curve.
+- [`GPSignatures.lean`](GPSignatures.lean): the main statement of each step of the proof.
 - [`notes/informal-statements.tex`](notes/informal-statements.tex): the same statements in ordinary mathematical
   language, with the main results used to prove them.
 - [`notes/BLUEPRINT.md`](notes/BLUEPRINT.md): the plan of the proof, in 105 steps. The Lean proofs of the two main
@@ -36,9 +145,6 @@ the paper has one construction for all initial curves nearby. The main results d
   paper.
 - [`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md): errors found in the paper, and where the
   formalisation differs from it.
-
-The proof uses [GLSolvability](https://github.com/rjuneman/GLSolvability), which proves the existence, uniqueness
-and nondegeneracy of the degree-one vortex.
 
 ## How to check the statements
 
