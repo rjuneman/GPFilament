@@ -33,10 +33,10 @@ the same sense.
 For a small parameter $\varepsilon > 0$, we consider the three-dimensional Gross–Pitaevskii equation
 
 $$
-i \thinspace |\log \varepsilon| \thinspace \partial_t u + \Delta u + \varepsilon^{-2} (1 - |u|^2) u = 0, \qquad x \in \mathbb{R}^3, \quad 0 \le t \le T,
+i \thinspace |\log \varepsilon| \thinspace \partial_t u + \Delta u + \varepsilon^{-2} (1 - |u|^2) u = 0, \qquad x \in \mathbb{R}^3, \quad 0 \le t \le T.
 $$
 
-for a complex-valued order parameter $u(x, t)$ modelling a superfluid or Bose–Einstein condensate. A *vortex filament* is a curve along which $u$ vanishes and around which its phase has non-zero winding number (degree). The factor $|\log \varepsilon|$ selects the slow time scale on which a thin filament moves; the vortex filament conjecture predicts that, as $\varepsilon \to 0$, its leading-order evolution is governed by the binormal curvature flow
+This equation describes the evolution of a complex order parameter $u(x, t)$ whose codimension-two defects are *vortex filaments*: curves along which $u$ vanishes and around which its phase has non-zero winding number (degree). A central question in the study of superfluids and Bose–Einstein condensates is how these filaments move. The *vortex filament conjecture* predicts that, as $\varepsilon \to 0$ and on the slow time scale selected by the factor $|\log \varepsilon|$, a thin filament evolves at leading order by the binormal curvature flow
 
 $$
 \partial_t \gamma = \partial_s \gamma \times \partial_{ss} \gamma, \qquad |\partial_s \gamma| = 1,
