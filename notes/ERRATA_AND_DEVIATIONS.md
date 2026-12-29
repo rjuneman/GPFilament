@@ -150,10 +150,9 @@ forcings are not dense in it. For example, let `F` be `0` before some time and a
 The argument works with a weaker topology. Approximate `F` in `L¹_t H^m_X` by smooth forcings whose
 supremum norms stay bounded by that of `F`. At fixed `ε` the solutions converge in `C_t H^m_X`, by
 Duhamel's formula, and the bound passes to the limit. The end of the proof of Theorem 4 (lines
-10530–10539) argues in this way for `m = 1`. In an earlier version of this file the point was listed
-as erratum E-4; that was too strong.
+10530–10539) argues in this way for `m = 1`.
 
-In Lean the case `m = 1` is *proved* for a general bounded coefficient (node S6). Corollary 9.1 is
+In Lean the case `m = 1` is *proved* (nodes S6 and L18). Corollary 9.1 is
 formalised for smooth forcings only (node F1), because its use in Proposition 9.2 needs no others.
 
 ---
@@ -321,11 +320,12 @@ formalised for smooth forcings only (node F1), because its use in Proposition 9.
 
 ### Sections 8 and 9
 
-22. **Smooth solutions** (nodes S1, S2, S4, S6; *proved*). All identities are proved for smooth
-    functions with every derivative in `L²`. General forcings enter only at fixed `ε`, by
-    approximation in `L¹_t H¹`, as at the end of the paper's proof of Theorem 4. The extension is
-    proved for a general bounded coefficient (S6). Its use for Theorem 4 is *proved* too (node L18,
-    `linear_estimate`), and Theorem 4 keeps its statement.
+22. **Smooth solutions** (nodes S1, S2, S4, S6, L18; *proved*). The energy estimate is proved for smooth
+    solutions and forcings with every derivative in `L²`, uniformly in time. General forcings enter only
+    at fixed `ε`, by approximation in `L¹_t H¹`, as at the end of the paper's proof of Theorem 4. The
+    extension is proved for smooth coefficients with bounded derivatives (S6, `rough_forcing`) and then
+    applied to the constructed approximation over a given initial curve (L18, `linear_estimate_mild`).
+    This is Theorem 4 as stated in the paper. The main theorems use only the estimate for smooth forcings.
 23. **Corollary 9.1 and Proposition 9.2** (nodes F1–F5, F10; *proved*, with the application to
     the constructed approximation). They are proved at fixed `ε` for a general bounded coefficient, with
     the linear estimate as a hypothesis, and then for every approximation as in item 32. Corollary 9.1 is stated for smooth forcings.
@@ -386,8 +386,8 @@ formalised for smooth forcings only (node F1), because its use in Proposition 9.
 
 32. **The conclusion in §9** (nodes F4–F8, F12 and the assembly of both
     theorems, F9 and F10; *proved*). The steps after the construction are stated for any family of approximations with an explicit list of properties
-    (`IsConstruction`) and with the linear estimate of Theorem 4 as a hypothesis. Theorems 3 and 4
-    supply both (`arbitrary_approximation`, `linear_estimate`). The orders are existential: for each accuracy there are orders of the construction that
+    (`IsConstruction`) and with the linear estimate of Theorem 4 for smooth forcings as a hypothesis. Theorems 3 and 4
+    supply both (`arbitrary_approximation`, `linear_estimate_of_growth`). The orders are existential: for each accuracy there are orders of the construction that
     suffice, instead of the explicit choice (9.4). The profile in the frame of the zero curve is
     compared with the approximation directly in space.
 

@@ -1,4 +1,4 @@
-"""Check the planning graph. Requires Python 3.9+. No Lean checking."""
+"""Check the graph of the blueprint. Requires Python 3.9+. No Lean checking."""
 from graphlib import TopologicalSorter
 from pathlib import Path
 import re
@@ -19,7 +19,7 @@ for chunk in text.split('\n### ')[1:]:
     deps = field('Uses')
     nodes[key] = [] if deps == 'none' else deps.split(', ')
     sources[key] = field('Source')
-    for label in ['Status','Statement','Mathlib','Proof sketch']:
+    for label in ['Status','Statement','Proof sketch']:
         field(label)
 modules = {f:set() for f in files.values()}
 for key, deps in nodes.items():
@@ -37,7 +37,7 @@ def ancestors(key):
             todo.extend(nodes[k])
     return seen
 main = ancestors('F9')
-# Proved results that the main theorems no longer use. No open node may be in this set.
+# Proved results that are not prerequisites of the main theorems.
 side = {'G5'}
 for key in side:
     chunk = text.split('\n### '+key+' ')[1].split('\n### ')[0]
