@@ -36,7 +36,7 @@ $$
 i \thinspace |\log \varepsilon| \thinspace \partial_t u + \Delta u + \varepsilon^{-2} (1 - |u|^2) u = 0, \qquad x \in \mathbb{R}^3, \quad 0 \le t \le T.
 $$
 
-This equation describes the evolution of a complex order parameter $u(x, t)$ whose codimension-two defects are *vortex filaments*: curves along which $u$ vanishes and around which its phase has non-zero winding number (degree). A central question in the study of superfluids and Bose–Einstein condensates is how these filaments move. The *vortex filament conjecture* predicts that, as $\varepsilon \to 0$ and on the slow time scale selected by the factor $|\log \varepsilon|$, a thin filament evolves at leading order by the binormal curvature flow
+This equation describes the evolution of a complex order parameter $u(x, t)$ whose codimension-two defects are *vortex filaments*: curves along which $u$ vanishes and around which its phase has non-zero winding number (degree). A central problem in the analysis of superfluids concerns the dynamics of these filaments. The *vortex filament conjecture* predicts that, as $\varepsilon \to 0$ and on the slow time scale selected by the factor $|\log \varepsilon|$, a thin filament evolves at leading order by the binormal curvature flow
 
 $$
 \partial_t \gamma = \partial_s \gamma \times \partial_{ss} \gamma, \qquad |\partial_s \gamma| = 1,
@@ -44,13 +44,13 @@ $$
 
 for as long as the curve remains smooth and free of self-intersections.
 
-The paper establishes a constructive form of this conjecture for general filament geometries. Given any smooth binormal flow of embedded closed curves on $[0, T]$, it constructs smooth finite-energy solutions carrying a single degree-one vortex filament that converges uniformly to the prescribed flow as $\varepsilon \to 0$. At distances of order $\varepsilon$ from the filament, the solution is modelled in each normal plane on the planar degree-one Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$, where $w$ solves
+The paper establishes a constructive form of this conjecture for general filament geometries. Given any smooth binormal flow of embedded closed curves on $[0, T]$, it constructs smooth finite-energy solutions carrying a single degree-one vortex filament that converges uniformly to the prescribed flow as $\varepsilon \to 0$. At distances of order $\varepsilon$ from the filament, the solution is modelled in each normal plane on the planar degree-one Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$, a solution of
 
 $$
 \Delta W + (1 - |W|^2) W = 0 \quad \text{in } \mathbb{R}^2, \qquad w(0) = 0, \qquad w(r) \to 1 \enspace (r \to \infty).
 $$
 
-Away from the filament, $|u| \to 1$ and the phase gradient converges to the Biot–Savart field of the limiting curve. The construction also yields a refined modulation law describing the $O(|\log \varepsilon|^{-1})$ corrections to the filament motion.
+Away from the filament, $|u| \to 1$ and the phase gradient converges to the Biot–Savart field of the limiting curve. The construction also yields a refined modulation law describing $O(|\log \varepsilon|^{-1})$ corrections to the filament motion.
 
 ### Formal statements in Lean
 
