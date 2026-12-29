@@ -36,7 +36,7 @@ $$
 i \thinspace |\log \varepsilon| \thinspace \partial_t u + \Delta u + \varepsilon^{-2} (1 - |u|^2) u = 0, \qquad x \in \mathbb{R}^3, \quad 0 \le t \le T.
 $$
 
-This equation is a model for superfluids, in which $|u|^2$ is the density of the fluid and the phase gradient of $u$ is proportional to the velocity. The velocity is irrotational wherever $u \ne 0$, and the vorticity is concentrated on *vortex filaments*: curves on which $u$ is zero and around which the phase has non-zero winding number (degree). A central problem in the analysis of this model is the *vortex filament conjecture*, namely the prediction that, as $\varepsilon \to 0$ and on the time scale fixed by $|\log \varepsilon|$, the motion of a filament reduces to the binormal curvature flow
+This equation is a model for superfluids, in which $|u|^2$ is the density of the fluid and the phase gradient of $u$ is proportional to the velocity. The velocity is irrotational wherever $u \ne 0$, and the vorticity is concentrated on *vortex filaments*: curves along which $u$ vanishes and around which its phase has non-zero winding number (degree). A central problem in the analysis of the Gross–Pitaevskii equation is the *vortex filament conjecture*, namely the prediction that, as $\varepsilon \to 0$ and on the time scale fixed by $|\log \varepsilon|$, the motion of a filament reduces to the binormal curvature flow
 
 $$
 \partial_t \gamma = \partial_s \gamma \times \partial_{ss} \gamma, \qquad |\partial_s \gamma| = 1,
