@@ -1,5 +1,8 @@
 # The vortex filament conjecture for the Gross–Pitaevskii equation in Lean 4
 
+[![Build the statements](https://github.com/rjuneman/GPFilament/actions/workflows/build-project.yml/badge.svg?branch=main)](https://github.com/rjuneman/GPFilament/actions/workflows/build-project.yml)
+[![Comparator](https://github.com/rjuneman/GPFilament/actions/workflows/comparator.yml/badge.svg?branch=main)](https://github.com/rjuneman/GPFilament/actions/workflows/comparator.yml)
+
 This repository is a [Lean 4](https://lean-lang.org) formalisation of
 
 > M. del Pino, R. Juneman, M. Musso, J. Wei, *On the vortex filament conjecture for the Gross–Pitaevskii equation*,
@@ -183,8 +186,9 @@ lake build GPFilament GPSignatures GPSolution   # build the library and the proo
 ```
 
 `lake build` prints two `declaration uses 'sorry'` warnings, one for each theorem of `GPChallenge.lean`; this is by
-design. The third command should print no warnings. It compiles GLSolvability and this library from source. With Mathlib,
-the compiled files take about 18 GB of disk space.
+design. The third command should print no warnings. It compiles GLSolvability and this library from source, which took
+about an hour on a GitHub runner with 4 cores and 16 GB of memory. With Mathlib, the compiled files take about 18 GB of
+disk space.
 
 To check the proofs, run the following on Linux, with Bash, Python 3 and the GNU command-line tools:
 
@@ -221,9 +225,14 @@ imports the library, and proves each theorem from it. Lean's comparator (`lake c
 configured by [`comparator.json`](comparator.json), checks that the two files state the same theorems about the same
 definitions, that the proofs use only the standard axioms, and that the Lean kernel accepts them.
 
-It runs in a separate workflow, [`comparator.yml`](.github/workflows/comparator.yml), started by hand. The workflow uses
-a fresh GitHub runner, on which nothing of this project has been compiled, and compiles the library from scratch in a
-sandbox. The downloaded Mathlib cache is trusted.
+**What has been run.** The comparator runs in a separate workflow, [`comparator.yml`](.github/workflows/comparator.yml),
+started by hand. With Lean and Mathlib v4.37.0 it passed on 29 Dec 2026
+([run 52489797613](https://github.com/rjuneman/GPFilament/actions/runs/52489797613), commit `bbd3a77`). On a fresh GitHub
+runner, on which nothing of this project had been compiled, `lake comparator` built both files in its bubblewrap sandbox,
+compiling the library from scratch. It confirmed that the two theorems prove the statements of `GPChallenge.lean`, use
+only `propext`, `Quot.sound` and `Classical.choice`, and are accepted by the Lean kernel. The whole run took about 75
+minutes. Only Lean's own kernel was used, not the additional checkers of `--paranoid`. The downloaded Mathlib cache is
+trusted.
 
 ## How this was made
 
