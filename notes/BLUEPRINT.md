@@ -1,9 +1,9 @@
 # GPFilament blueprint (dependency map)
 
-The two public statements are in [GPChallenge.lean](GPChallenge.lean), which compiles with Lean 4.37.0 and Mathlib v4.37.0; the proofs there are placeholders. [GPSolution.lean](GPSolution.lean) proves both from the library. All 105 nodes below are proved. The graph includes the analytic results cited by the paper, which are proved here or imported from verified code.
+The two public statements are in [GPChallenge.lean](../GPChallenge.lean), which compiles with Lean 4.37.0 and Mathlib v4.37.0; the proofs there are placeholders. [GPSolution.lean](../GPSolution.lean) proves both from the library. All 105 nodes below are proved. The graph includes the analytic results cited by the paper, which are proved here or imported from verified code.
 
 - [Paper v1](https://arxiv.org/abs/2609.13078v1) by del Pino, Juneman, Musso and Wei. The index gives the starting line of each numbered statement in `filament_dynamics_final.tex` from the [v1 source](https://arxiv.org/src/2609.13078v1).
-- [Informal statements](notes/informal-statements.tex). A and B are public. I–III are internal.
+- [Informal statements](informal-statements.tex). A and B are public. I–III are internal.
 - [GLSolvability model](https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/notes/BLUEPRINT.md) and [statement file](https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/Challenge.lean). Identifiers prefixed by GL refer to that blueprint only.
 
 ## 1. Reading the map

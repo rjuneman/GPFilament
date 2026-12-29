@@ -3,7 +3,7 @@ from graphlib import TopologicalSorter
 from pathlib import Path
 import re
 
-text = (Path(__file__).resolve().parents[1] / 'BLUEPRINT.md').read_text(encoding='utf8')
+text = (Path(__file__).resolve().parents[1] / 'notes' / 'BLUEPRINT.md').read_text(encoding='utf8')
 nodes, files, names, sources = {}, {}, set(), {}
 for chunk in text.split('\n### ')[1:]:
     key = chunk.split()[0]

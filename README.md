@@ -9,7 +9,7 @@ This repository is a [Lean 4](https://lean-lang.org) formalisation of
 
 **Status.** Both main results are proved. [`GPSolution.lean`](GPSolution.lean) repeats
 [`GPChallenge.lean`](GPChallenge.lean) with the proofs, which come from the library `GPFilament`; in `GPChallenge.lean`
-itself, which only states the results, the proofs stay `sorry`. All 105 steps of the [blueprint](BLUEPRINT.md) are
+itself, which only states the results, the proofs stay `sorry`. All 105 steps of the [blueprint](notes/BLUEPRINT.md) are
 proved. Where the formalisation differs from the paper is recorded in
 [`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md). In particular, the approximations of Theorem 3 of
 the paper depend smoothly on the initial curve along families of initial curves, each family with its own construction;
@@ -31,7 +31,7 @@ the paper has one construction for all initial curves nearby. The main results d
   statement of each step.
 - [`notes/informal-statements.tex`](notes/informal-statements.tex): the same statements in ordinary mathematical
   language, with the main results used to prove them.
-- [`BLUEPRINT.md`](BLUEPRINT.md): the plan of the proof, in 105 steps.
+- [`notes/BLUEPRINT.md`](notes/BLUEPRINT.md): the plan of the proof, in 105 steps.
 - [`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md): errors found in the paper, and where the
   formalisation differs from it.
 

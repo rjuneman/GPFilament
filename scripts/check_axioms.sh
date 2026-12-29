@@ -6,8 +6,8 @@
 # * GPFilament.lean imports every file in GPFilament/,
 # * GPSolution declares both main theorems,
 # * no file with placeholder theorems (GPChallenge, or a Challenge file of a dependency) is imported,
-# * the declaration `GPFilament.x` of each proved node of BLUEPRINT.md has a signature `GPSignatures.x` that
-#   uses it.
+# * the declaration `GPFilament.x` of each proved node of notes/BLUEPRINT.md has a signature
+#   `GPSignatures.x` that uses it.
 # Run `lake build GPFilament GPSignatures GPSolution` first.
 set -euo pipefail
 cd "$(dirname "$0")/.."
@@ -20,7 +20,7 @@ trap 'rm -rf "$tmp"' EXIT
 find GPFilament -name '*.lean' | sed 's/\.lean$//; s#/#.#g' | LC_ALL=C sort > "$tmp/modules"
 python3 - > "$tmp/proved" <<'PY'
 import re
-for chunk in open('BLUEPRINT.md', encoding='utf8').read().split('\n### ')[1:]:
+for chunk in open('notes/BLUEPRINT.md', encoding='utf8').read().split('\n### ')[1:]:
     key = chunk.split()[0]
     status = re.search(r'^- \*\*Status:\*\* (.+)$', chunk, re.M)[1]
     if not status.startswith('proved'):
