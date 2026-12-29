@@ -42,15 +42,15 @@ $$
 \partial_t \gamma = \partial_s \gamma \times \partial_{ss} \gamma, \qquad |\partial_s \gamma| = 1,
 $$
 
-for as long as the curve stays smooth and embedded.
+for as long as the curve remains smooth and free of self-intersections.
 
-The paper proves that every smooth binormal flow of embedded closed curves on $[0, T]$ is a limit of vortex filaments of exact solutions. For each small $\varepsilon$, there is a smooth finite-energy solution whose only filament near the prescribed curve has degree one, and the distance between the two is at most $C / |\log \varepsilon|$ throughout $[0, T]$. Across the filament, on the scale $\varepsilon$, this solution is close, up to a phase factor, to the planar Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$, a solution of
+The paper establishes a constructive form of this conjecture for general filament geometries. Given any smooth binormal flow of embedded closed curves on $[0, T]$, it constructs smooth finite-energy solutions carrying a single degree-one vortex filament that converges uniformly to the prescribed flow as $\varepsilon \to 0$. At distances of order $\varepsilon$ from the filament, the solution is modelled in each normal plane on the planar degree-one Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$, a solution of
 
 $$
 \Delta W + (1 - |W|^2) W = 0 \quad \text{in } \mathbb{R}^2, \qquad w(0) = 0, \qquad w(r) \to 1 \enspace (r \to \infty).
 $$
 
-Away from the filament, $|u|$ is close to $1$ and the phase gradient to the Biot–Savart field of the curve. A refined modulation law with $O(|\log \varepsilon|^{-1})$ corrections to the binormal flow describes the filament more precisely.
+Away from the filament, $|u| \to 1$ and the phase gradient converges to the Biot–Savart field of the limiting curve. The construction also yields a refined modulation law describing $O(|\log \varepsilon|^{-1})$ corrections to the filament motion.
 
 ### Formal statements in Lean
 
