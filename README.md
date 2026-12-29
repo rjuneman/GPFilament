@@ -5,6 +5,16 @@ This repository is a [Lean 4](https://lean-lang.org) formalisation of
 > M. del Pino, R. Juneman, M. Musso, J. Wei, *On the vortex filament conjecture for the Gross–Pitaevskii equation*,
 > [arXiv:2609.13078v1](https://arxiv.org/abs/2609.13078v1).
 
+In particular, the project formalises the construction of smooth Gross–Pitaevskii solutions whose degree-one vortex
+filaments follow a given binormal flow, together with a refined law for the motion of these filaments. The formal
+statements of both results are contained in [`GPChallenge.lean`](GPChallenge.lean), which imports only Mathlib. The
+proofs are provided by [`GPSolution.lean`](GPSolution.lean).
+
+The proofs are complete: nothing is left as `sorry`, and nothing is assumed beyond Lean's three standard axioms
+(`propext`, `Classical.choice` and `Quot.sound`). Apart from Mathlib, they use only
+[GLSolvability](https://github.com/rjuneman/GLSolvability), an earlier formalisation whose results are fully proved in
+the same sense.
+
 **Author:** Rowan Juneman.
 
 ## The results
