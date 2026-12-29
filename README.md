@@ -31,7 +31,9 @@ the paper has one construction for all initial curves nearby. The main results d
   statement of each step.
 - [`notes/informal-statements.tex`](notes/informal-statements.tex): the same statements in ordinary mathematical
   language, with the main results used to prove them.
-- [`notes/BLUEPRINT.md`](notes/BLUEPRINT.md): the plan of the proof, in 105 steps.
+- [`notes/BLUEPRINT.md`](notes/BLUEPRINT.md): the plan of the proof, in 105 steps. The Lean proofs of the two main
+  results use the main statements of 84 of these steps; the other 21 are proved as well, because they are part of the
+  paper.
 - [`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md): errors found in the paper, and where the
   formalisation differs from it.
 
