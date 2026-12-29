@@ -1,0 +1,331 @@
+\documentclass[11pt,a4paper]{amsart}
+\usepackage[margin=28mm]{geometry}
+\usepackage{amsmath,amssymb,mathrsfs,microtype}
+\usepackage[hidelinks]{hyperref}
+\newcommand{\R}{\mathbb R}
+\newcommand{\C}{\mathbb C}
+\newcommand{\e}{\varepsilon}
+\newcommand{\T}{\mathbb T}
+\newcommand{\La}{\Lambda}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\dd}{\,d}
+\newtheorem{target}{Target}
+\renewcommand{\thetarget}{\Alph{target}}
+\newtheorem{internal}{Internal result}
+\renewcommand{\theinternal}{\Roman{internal}}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{claim}[definition]{Proof obligation}
+\begin{document}
+\title[GP filament formalisation]{The vortex filament conjecture\\ for the Gross--Pitaevskii equation:\\ informal statements for a Lean formalisation}
+\date{}
+\maketitle
+\noindent This note provides natural language statements for a Lean
+formalisation of the paper ``On the vortex filament conjecture for the
+Gross--Pitaevskii equation''
+(\href{https://arxiv.org/abs/2609.13078v1}{arXiv:2609.13078v1}).
+Target~A is Theorem~1 of the paper. It states the existence of smooth
+finite-energy solutions of the three-dimensional Gross--Pitaevskii equation
+whose vortex filaments converge to a given smooth embedded closed binormal flow
+on a finite time interval. Target~B gives a refined motion law for these
+filaments, with error $O(\e|\log\e|^b)$ in any prescribed Sobolev norm.
+In \texttt{GPChallenge.lean}, Targets~A and~B are the theorems
+\texttt{vortex\_filament} and \texttt{vortex\_filament\_refined}.
+Internal results I--III are steps towards them, and
+\texttt{BLUEPRINT.md} lists the supporting declarations.
+\section{Setting and notation}
+Write $\R^j$ for Euclidean space with its usual metric. All differentials,
+including those of complex-valued functions, are real. Fix $T>0$ and $L>0$, and
+write $I=[0,T]$ and $\T_L=\R/L\mathbb Z$. Functions on $\T_L$ are identified with
+$L$-periodic functions on $\R$. Smoothness on a set including the endpoints of
+$I$ means smoothness up to the endpoints, with one-sided time derivatives there.
+\begin{definition}[Admissible flow]\label{def:flow}
+An \emph{admissible flow} is a smooth map $\gamma^0:\T_L\times I\to\R^3$ such
+that, for every $t\in I$, the curve $\gamma^0(\cdot,t)$ is injective with
+$|\gamma^0_s|=1$, and
+\[
+ \gamma^0_t=\gamma^0_s\times\gamma^0_{ss}\qquad\text{on }\T_L\times I .
+\]
+Write $\Gamma^0_t=\gamma^0(\T_L,t)$.
+\end{definition}
+
+\begin{definition}[Uniform tube radius]\label{def:tube}
+Let $\gamma^0$ be an admissible flow. A number $\rho_0>0$ is a \emph{uniform
+tube radius} for $\gamma^0$ if, for every $t\in I$ and every $x\in\R^3$ with
+$\operatorname{dist}(x,\Gamma^0_t)<\rho_0$, there is exactly one $s\in\T_L$ with
+\[
+ |x-\gamma^0(s,t)|<\rho_0,\qquad
+ (x-\gamma^0(s,t))\cdot\gamma^0_s(s,t)=0 .
+\]
+\end{definition}
+\noindent Every admissible flow has a uniform tube radius (node G2), because
+$\T_L\times I$ is compact and each curve $\gamma^0(\cdot,t)$ is embedded. If
+$\rho_0$ is a uniform tube radius, then so is every smaller positive number.
+\begin{definition}[Gross--Pitaevskii equation]\label{def:gp}
+For $0<\e<e^{-2}$ and $\La=|\log\e|$, a \emph{solution} of the Gross--Pitaevskii
+equation is a smooth function $u:\R^3\times I\to\C$ such that
+\[
+ i\La u_t+\Delta u+\e^{-2}(1-|u|^2)u=0\qquad\text{on }\R^3\times I .
+\]
+It has \emph{finite energy} if $\nabla u(\cdot,t)$ and $1-|u(\cdot,t)|^2$ belong
+to $L^2(\R^3)$ for every $t\in I$. Where $u\ne0$, write
+$P(u)=\im(\bar u\,\nabla u)/|u|^2$ for the phase gradient.
+\end{definition}
+\begin{definition}[Degree-one profile and vortex]\label{def:profile}
+The \emph{degree-one profile} is the unique function $w:[0,\infty)\to\R$ that is
+continuous on $[0,\infty)$, is $C^2$ on $(0,\infty)$ and satisfies
+\[
+ w''+r^{-1}w'-r^{-2}w+(1-w^2)w=0\quad(r>0),\qquad
+ w(0)=0,\qquad \lim_{r\to\infty}w(r)=1 .
+\]
+The associated degree-one vortex $W:\R^2\to\C$ is $W(0)=0$ and
+$W(y)=w(|y|)(y_1+iy_2)/|y|$ for $y\ne0$.
+\end{definition}
+\noindent From here on $w$ and $W$ denote these two functions. The following are
+proved in GLSolvability
+(\href{https://github.com/rjuneman/GLSolvability/tree/26bd99d58daeebddb83572b0abe09775420107ae}{\texttt{github.com/rjuneman/GLSolvability}, commit \texttt{26bd99d}}):
+existence and uniqueness of $w$ (\href{https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/Solution.lean\#L62}{Theorem~V}), positivity of $w$ on
+$(0,\infty)$ (\href{https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/Solution.lean\#L79}{Corollary~V$'$}), smoothness of $W$ (\href{https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/GLSolvability/Proof/Profile/Smooth.lean\#L95}{P5}), and
+$w(r)=\alpha r+O(r^3)$ as $r\to0$ with $\alpha>0$ (\href{https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/GLSolvability/Proof/Profile/Origin.lean\#L224}{P3}). In particular,
+$DW(0)y=\alpha(y_1+iy_2)$.
+
+\section{The vortex filament theorem}
+\begin{definition}[Biot--Savart field]\label{def:biot}
+Let $\gamma^0$ be an admissible flow. For $t\in I$ and
+$x\in\R^3\setminus\Gamma^0_t$, the \emph{Biot--Savart field} of $\Gamma^0_t$ is
+\[
+ B^0(x,t)=\frac12\int_0^L
+ \frac{\gamma^0_s(s,t)\times(x-\gamma^0(s,t))}
+ {|x-\gamma^0(s,t)|^3}\dd s.
+\]
+\end{definition}
+
+\begin{definition}[Oriented normal frame]\label{def:frame}
+Let $\gamma:\T_L\times I\to\R^3$ be smooth with $\gamma_s\ne0$. An
+\emph{oriented normal frame} along $\gamma$ is a pair $(e_1,e_2)$ of smooth
+maps $\T_L\times I\to\R^3$ such that $e_1$ and $e_2$ are orthonormal and
+$e_1\times e_2=\gamma_s/|\gamma_s|$ at every point.
+\end{definition}
+
+\begin{target}[Theorem 1 of \href{https://arxiv.org/abs/2609.13078v1}{arXiv:2609.13078v1}, node F9]
+Let $\gamma^0$ be an admissible flow, let $\rho_0$ be a uniform tube radius for
+$\gamma^0$, and let $w$ and $W$ be the degree-one profile and vortex. Then there
+are constants $C>0$ and $0<\e_0<e^{-2}$ and, for each $0<\e<\e_0$, a
+finite-energy solution $u_\e$ of the Gross--Pitaevskii equation, a smooth map
+$\gamma_\e:\T_L\times I\to\R^3$ such that each $\gamma_\e(\cdot,t)$ is an
+embedding with image $\Gamma_{\e,t}$, an oriented normal frame
+$(e_{1,\e},e_{2,\e})$ along $\gamma_\e$, and a function $\beta_\e:\T_L\times I\to\R$, with the following
+properties.
+\begin{enumerate}
+\item\label{A:zeros} For all $t\in I$,
+\[
+ \{x:\operatorname{dist}(x,\Gamma^0_t)<\rho_0/2,\ u_\e(x,t)=0\}
+ =\Gamma_{\e,t},\qquad
+ d_H(\Gamma_{\e,t},\Gamma^0_t)\le C/\La .
+\]
+For every $(s,t)\in\T_L\times I$, the map
+$y\mapsto u_\e\bigl(\gamma_\e(s,t)+y_1e_{1,\e}(s,t)+y_2e_{2,\e}(s,t),t\bigr)$
+has an isolated zero of degree $+1$ at $y=0$.
+\item For each fixed $R>0$, as $\e\downarrow0$,
+\[
+ \sup_{s\in\T_L,\,t\in I}
+ \left\|u_\e\bigl(\gamma_\e(s,t)+\e y_1e_{1,\e}(s,t)+\e y_2e_{2,\e}(s,t),t\bigr)
+       -e^{i\beta_\e(s,t)}W(y)\right\|_{C^1_y(\overline B_R)}
+ \longrightarrow0 .
+\]
+\item\label{A:exterior} Let $D\subset\R^3\times I$ be compact with
+$x\notin\Gamma^0_t$ for every $(x,t)\in D$. Then $u_\e\ne0$ on $D$ for all
+sufficiently small $\e$, and
+\[
+ \sup_{(x,t)\in D}\Bigl(\bigl||u_\e(x,t)|-1\bigr|
+ +|P(u_\e)(x,t)-B^0(x,t)|\Bigr)\longrightarrow0
+ \qquad\text{as }\e\downarrow0 .
+\]
+\end{enumerate}
+\end{target}
+\section{The refined motion theorem}
+\begin{definition}[Constant-speed family]\label{def:speed}
+A \emph{constant-speed family} is a smooth map $\gamma:\T_L\times I\to\R^3$ such
+that, for every $t\in I$, $\gamma(\cdot,t)$ is an embedding and
+$|\gamma_s(\cdot,t)|$ is a constant $\lambda(t)>0$. Its length is $\ell=L\lambda$,
+its unit tangent is $\mathbf t=\gamma_s/\lambda$ and its curvature vector is
+$K=\gamma_{ss}/\lambda^2$. For $v\in\R^3$ write
+$\Pi v=v-(\mathbf t\cdot v)\mathbf t$.
+\end{definition}
+
+\begin{definition}[Finite-part Biot--Savart field]\label{def:finitepart}
+The \emph{finite-part Biot--Savart field} of a constant-speed family $\gamma$ is,
+with $t$ suppressed,
+\[
+ \mathcal N(s)=\int_{-L/2}^{L/2}\left(
+ \frac{\gamma_s(s+h)\times(\gamma(s)-\gamma(s+h))}
+ {|\gamma(s)-\gamma(s+h)|^3}
+ -\frac{\mathbf t(s)\times K(s)}{2|h|}\right)\dd h .
+\]
+The integrand is bounded for $h\ne0$, so the integral converges absolutely.
+\end{definition}
+
+\begin{definition}[Core constant and corrected velocity]\label{def:velocity}
+Let $\delta>0$ and $0<\e<e^{-2}$, and put $R_\e=\delta/\e$. The
+\emph{vortex-core constant} is
+\[
+ \mathfrak c_\e=\frac1{w(R_\e)^2}
+ \int_0^{R_\e}\bigl((w')^2r-2ww'\log r\bigr)\dd r-\frac12 .
+\]
+The \emph{corrected velocity} of a constant-speed family $\gamma$ is
+\[
+ V=\mathbf t\times K+\frac1\La\Bigl((\log\ell+\mathfrak c_\e)\,\mathbf t\times K
+ +\Pi\mathcal N\Bigr).
+\]
+\end{definition}
+\noindent For $f:\T_L\to\R$ write $\langle f\rangle=L^{-1}\int_0^Lf\dd s$. For
+smooth $\varphi:\T_L\to\R^3$ and an integer $q\ge0$, write
+\[
+ \|\varphi\|_{H^q(\T_L)}^2=\sum_{j=0}^q\int_0^L|\partial_s^j\varphi|^2\dd s .
+\]
+
+\begin{target}[Refined motion, node F10]
+Let $\gamma^0$, $\rho_0$, $w$ and $W$ be as in Target~A, and let $q\ge0$ be an
+integer. Then $C$, $\e_0$, $u_\e$, $\gamma_\e$, $(e_{1,\e},e_{2,\e})$ and
+$\beta_\e$ in Target~A can be chosen so that the following also holds. There are
+constants $0<\delta<\rho_0/2$, $C_q>0$ and $b_q\ge0$ and, for each $0<\e<\e_0$, a
+constant-speed family $\gamma_\e^{(1)}$ and a smooth function
+$a_\e:\T_L\times I\to\R$ satisfying
+\begin{gather*}
+ \partial_t\gamma_\e^{(1)}=a_\e\mathbf t+V,\qquad
+ \partial_sa_\e=\lambda\bigl(K\cdot V-\langle K\cdot V\rangle\bigr),\\
+ \langle a_\e\rangle=0,\qquad
+ \gamma_\e^{(1)}(\cdot,0)=\gamma^0(\cdot,0),
+\end{gather*}
+and
+\[
+ \sup_{t\in I}\bigl\|\gamma_\e(\cdot,t)-\gamma_\e^{(1)}(\cdot,t)\bigr\|_{H^q(\T_L)}
+ \le C_q\,\e|\log\e|^{b_q} .
+\]
+Here $\gamma_\e(\cdot,t)$ is the parametrisation of the zero set $\Gamma_{\e,t}$
+from Target~A, while $\lambda$, $\mathbf t$, $K$ and $V$ are those of
+$\gamma_\e^{(1)}$.
+\end{target}
+The curve $\gamma_\e(\cdot,t)$ need not have constant speed. The choices in
+Target~B may depend on $q$, as in the last paragraph of Section~9 of the paper,
+but once they are made, $\delta$, $C_q$ and $b_q$ do not depend on $t$ or $\e$. By Sobolev
+embedding, the case $q=1$ gives the same rate uniformly in $s$.
+
+\section*{Internal results for the proof}
+\begin{internal}[Theorem 2 of \href{https://arxiv.org/abs/2609.13078v1}{arXiv:2609.13078v1}, node C12]
+For all sufficiently small $\e$ the system
+\[
+ \gamma_t=a\mathbf t+V,\quad
+ a_s=\lambda(K\cdot V-\langle K\cdot V\rangle),\quad
+ \langle a\rangle=0,\quad \gamma(\cdot,0)=\gamma^0(\cdot,0)
+\]
+has a unique smooth constant-speed embedded solution on $I$. Call this curve
+$\gamma^{(1)}$, and write
+\[
+ \gamma^{(1)}=\gamma^0+f_1e_1^0+f_2e_2^0+f_3\gamma^0_s,
+\]
+where $(e_1^0,e_2^0)$ is an oriented normal frame along $\gamma^0$. Then, for each
+integer $m\ge6$,
+\[
+ \sup_{t\in I}\Bigl(\|f_1(\cdot,t)\|_{H^m(\T_L)}+\|f_2(\cdot,t)\|_{H^m(\T_L)}
+ +\|f_3(\cdot,t)\|_{H^m(\T_L)}+|\lambda(t)-1|\Bigr)\le\frac{C_{m,T}}{\La}.
+\]
+\end{internal}
+Internal result II also uses Corollary 4.9 of the paper: the solution depends
+smoothly on small changes in the initial curve and on a small forcing term, with
+tame estimates that lose finitely many derivatives. The normal velocity alone
+determines $\gamma^{(1)}$ only up to a time-dependent shift in $s$, which the
+condition $\langle a\rangle=0$ fixes.
+\section{The finite construction}
+Write $c=\e^2\La$ and
+\[
+ S_\e(u)=ic\,u_t+\e^2\Delta u+(1-|u|^2)u,
+\]
+so that $u$ is a Gross--Pitaevskii solution exactly when $S_\e(u)=0$.
+\begin{internal}[Theorem 3 of \href{https://arxiv.org/abs/2609.13078v1}{arXiv:2609.13078v1}, node A10]
+Let $M\ge4$ and $N\ge0$ be integers. Then there are integers $J$ and $s_*$, a
+neighbourhood $\mathcal O$ of $\gamma^0(\cdot,0)$ among smooth embedded
+constant-speed curves, bounded in $H^{s_*}$, and $\e_0>0$ with the following
+properties. For each $0<\e<\e_0$ and each initial curve in $\mathcal O$, there are
+constant-speed families $\gamma^{(k)}$ starting from this curve and smooth
+functions $u^{(k)}:\R^3\times I\to\C$, for $1\le k\le J$, which depend smoothly on
+the initial curve. Here $\gamma^{(1)}$ solves the system in Internal result I with
+this initial curve, and $u^{(1)}$ is given by Proposition 5.6 of the paper.
+
+Write $U=u^{(J)}$, and let $D_{\rm in}$ be the derivative with respect to the
+initial curve. Then
+\[
+ \sup_t\sum_{q=0}^2\|D_{\rm in}^qS_\e(U)(t)\|_{H^{N-q}(\R^3)}
+ \le C_{M,N}\e^M ,
+\]
+where $D_{\rm in}^q$ is measured on directions of unit norm in $H^{s_*}$. In a tube
+around $\Gamma^0_t$ of radius independent of $\e$, the zero set of $U(\cdot,t)$ is
+exactly $\gamma^{(J)}(\T_L,t)$, and the identity $U(\gamma^{(J)}(s,t),t)=0$ can be
+differentiated twice in the initial curve.
+
+Moreover, for each $k$ there are an oriented normal frame
+$(e_1^{(k)},e_2^{(k)})$ along $\gamma^{(k)}$ and a smooth function
+$\beta^{(k)}:\T_L\times I\to\R$ such that the functions
+\[
+ U_{\rm cen}^{(k)}(s,y,t)=e^{-i\beta^{(k)}(s,t)}
+ u^{(k)}\bigl(\gamma^{(k)}(s,t)+\e y_1e_1^{(k)}(s,t)+\e y_2e_2^{(k)}(s,t),t\bigr)
+\]
+satisfy, uniformly in $s$, $t$ and the initial curve,
+\begin{align*}
+ |D_yU_{\rm cen}^{(J)}(s,0,t)-DW(0)|&\le C\e\La^C,\\
+ \|U_{\rm cen}^{(J)}-W\|_{C^N(B_R)}
+ +\max_{2\le k\le J}\|U_{\rm cen}^{(k)}-U_{\rm cen}^{(k-1)}\|_{C^N(B_R)}
+ &\le C_{R,N}\e\La^{C_{R,N}}\quad\text{for each }R>0,\\
+ \sup_t\|\gamma^{(J)}-\gamma^{(1)}\|_{H^N(\T_L)}&\le C_N\e\La^{C_N}.
+\end{align*}
+\end{internal}
+The main proof uses $N\ge12$. The estimates for smaller $N$ follow from these,
+because the $H^m$ norm increases with $m$; for $m<0$, $H^m$ is the dual of
+$H^{-m}$. The proof of Internal result III needs the zero set and the estimates
+for $U_{\rm cen}^{(k)}$ as well as the bound on $S_\e(U)$.
+\section{Linear theory}
+Let $U$ be as in Internal result II. Put $X=x/\e$,
+$\widetilde U(X,t)=U(\e X,t)$ and
+\[
+ H_t h=-\Delta_Xh+(|\widetilde U|^2-1)h
+ +2\re\bigl(\overline{\widetilde U}h\bigr)\widetilde U .
+\]
+\begin{internal}[Theorem 4 and Lemma 8.12 of \href{https://arxiv.org/abs/2609.13078v1}{arXiv:2609.13078v1}, node L18]
+There are constants $C_T,C_{\rm lin}>0$ such that, for all integers $M\ge20$ and
+$N\ge12$, the families in Internal result II can be chosen so that the following
+holds for every initial curve in $\mathcal O$ and all $0<\e<\e_0$. For every
+$F\in L^\infty(I;H^1(\R^3))$, the equation
+\[
+ ic\Phi_t-H_t\Phi=F,\qquad \Phi(0)=0
+\]
+has a unique mild solution $\Phi\in C(I;H^1(\R^3))$, and
+\[
+ \|\Phi\|_{L^\infty_tH^1_X}\le C_T\e^{-4-C_{\rm lin}T}\|F\|_{L^\infty_tH^1_X}.
+\]
+Here $C_T$ and $C_{\rm lin}$ do not depend on $M$, $N$ or $\e$, while $\e_0$ may
+depend on $M$ and $N$.
+\end{internal}
+\noindent The operator $H_t$ is linear over $\R$ but not over $\C$, and no
+orthogonality condition is imposed on $F$ or $\Phi$.
+\section{From the internal results to the targets}
+Targets~A and~B follow from Internal results I--III as in Section~9 of the paper.
+Let $C_0=C_{\rm lin}+1$, fix an integer $m\ge7$ and put $d=4m+mC_0T$. Choose
+$N\ge\max(m,12)$ sufficiently large, then $M\ge2d+4$, and only then $\e$ small.
+
+Internal result III extends to $H^m$ with the bound $C_m\e^{-d}$ (Corollary 9.1).
+A contraction argument then gives a smooth solution
+$u_\e(x,t)=U(x,t)+\Phi(x/\e,t)$ with
+$\sup_t\|\Phi(\cdot,t)\|_{H^m}\le\e^{d+1}$ (Proposition 9.2). Since this
+correction is small, the zero set of $u_\e$ near $\Gamma^0_t$ is a single curve
+$\gamma_\e$ close to $\gamma^{(J)}$. If the tube in Internal result II is smaller
+than the one in Target~A, property~(\ref{A:exterior}) excludes zeros in the region
+between them. Internal results I and II give the distance $C/\La$ from
+$\Gamma^0_t$.
+
+For Target~B, also take $m>\max(q,1)+3/2$. Then $\gamma_\e-\gamma^{(J)}$ is $O(\e)$
+in $H^q$, and Internal result II bounds $\gamma^{(J)}-\gamma^{(1)}$ by a constant
+times $\e\La^C$ in $H^q$. The triangle inequality gives the estimate in Target~B,
+with $\gamma_\e^{(1)}=\gamma^{(1)}$.
+\end{document}

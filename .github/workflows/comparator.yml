@@ -1,0 +1,114 @@
+name: Comparator
+
+# Runs Lean's comparator (`lake comparator`, part of Lean since v4.35.0; see `lake help comparator`)
+# on GPChallenge.lean and GPSolution.lean, as configured by comparator.json. If it succeeds, the two
+# theorems listed there are guaranteed to prove the same statements as in GPChallenge.lean, to use no
+# axioms beyond propext, Quot.sound and Classical.choice, and to be accepted by the Lean kernel.
+#
+# It runs as an unprivileged user in the bubblewrap sandbox, on a fresh runner on which no file of this
+# project has been compiled. Mathlib's compiled files are downloaded from its cache and trusted; `lake help
+# comparator` describes a run without them. The workflow is started by hand from the Actions tab.
+
+on:
+  workflow_dispatch:
+
+# The workflow only reads the repository
+permissions:
+  contents: read
+
+jobs:
+  comparator:
+    runs-on: ubuntu-latest
+    name: Run the comparator
+    timeout-minutes: 355
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check that GPChallenge.lean matches its recorded hash
+        run: sha256sum --check --strict GPChallenge.lean.sha256
+
+      # Mathlib, the compiled library and the exported proof need more than 10 GB
+      - name: Free disk space
+        shell: bash
+        run: |
+          sudo rm -rf /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup
+          df -h /
+
+      - name: Install Lean and get the Mathlib cache (builds nothing in this project)
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+
+      - name: Check that no project module has been compiled
+        shell: bash
+        run: |
+          if [ -d .lake/build/lib/lean ] && [ -n "$(find .lake/build/lib/lean -name '*.olean' -print -quit)" ]; then
+            echo "::error::.lake/build already contains compiled project modules"
+            exit 1
+          fi
+
+      - name: Install bubblewrap
+        shell: bash
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install -y -q bubblewrap
+          # Ubuntu 24.04 lets AppArmor restrict unprivileged user namespaces, which bwrap needs.
+          if [ "$(sysctl -n kernel.apparmor_restrict_unprivileged_userns 2>/dev/null)" = 1 ]; then
+            sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
+          fi
+          echo "$(bwrap --version) at $(command -v bwrap)"
+
+      - name: Check that bubblewrap enforces its sandbox
+        shell: bash
+        run: |
+          # Mounts as in the comparator's sandbox: `/` read-only, and no network.
+          sandbox=(bwrap --ro-bind / / --dev /dev --proc /proc --unshare-all --die-with-parent --)
+          # An allowed command must run ...
+          "${sandbox[@]}" /usr/bin/true || {
+            echo "::error::bwrap cannot run a command in its sandbox"
+            exit 1
+          }
+          # ... a write to a read-only path must fail ...
+          probe="$RUNNER_TEMP/bwrap-probe"
+          if "${sandbox[@]}" /usr/bin/touch "$probe" || [ -e "$probe" ]; then
+            echo "::error::bwrap did not block a write to a read-only path"
+            exit 1
+          fi
+          # ... and so must a connection to the network.
+          if "${sandbox[@]}" /usr/bin/curl -sS --max-time 10 -o /dev/null https://github.com; then
+            echo "::error::bwrap did not block the network"
+            exit 1
+          fi
+          echo "OK: bwrap blocks writes outside the paths it is given, and the network"
+
+      - name: Run the comparator
+        shell: bash
+        run: |
+          # As `lake help comparator` requires: not a privileged user.
+          if [ "$(id -u)" = 0 ]; then
+            echo "::error::the comparator must not run as root"
+            exit 1
+          fi
+          set -o pipefail
+          ~/.elan/bin/lake comparator --config comparator.json | tee "$RUNNER_TEMP/comparator.log"
+          grep -qx "Your solution is okay!" "$RUNNER_TEMP/comparator.log" || {
+            echo "::error::the comparator did not report success"
+            exit 1
+          }
+
+      - name: Summary
+        if: success()
+        shell: bash
+        run: |
+          {
+            echo "### Comparator: passed"
+            echo
+            echo "\`lake comparator\` of Lean $(cat lean-toolchain), with $(bwrap --version), on"
+            echo "commit \`$GITHUB_SHA\`."
+            echo "The two theorems of \`comparator.json\` prove the statements of \`GPChallenge.lean\`,"
+            echo "use only \`propext\`, \`Quot.sound\` and \`Classical.choice\`, and are accepted by"
+            echo "the Lean kernel."
+          } >> "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,49 @@
+name: Build the statements
+
+# Builds only GPChallenge.lean, the statements. The workflow Comparator builds and checks the proofs.
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch: # Allow manual triggering of the workflow from the GitHub Actions interface
+
+# Cancel previous runs if a new commit is pushed to the same PR or branch
+concurrency:
+  group: ${{ github.ref }}
+  cancel-in-progress: true
+
+# The workflow only reads the repository
+permissions:
+  contents: read
+
+jobs:
+  build_project:
+    runs-on: ubuntu-latest
+    name: Build the statements
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+
+      - name: Check that GPChallenge.lean matches its recorded hash
+        run: |
+          sha256sum --check --strict GPChallenge.lean.sha256 || {
+            echo "::error::GPChallenge.lean does not match GPChallenge.lean.sha256. If the change is intended, update the recorded hash"
+            exit 1
+          }
+
+      - name: Check the structure of the blueprint
+        run: python3 scripts/check_blueprint.py
+
+      - name: Install and configure Lean, and get mathlib cache
+        uses: leanprover/lean-action@fe408643ea7367d8c0404a8be3975bb145f5fb64 # v1.7.0
+        with:
+          auto-config: false
+          use-github-cache: false
+          use-mathlib-cache: true
+
+      - name: Build GPChallenge
+        run: ~/.elan/bin/lake build GPChallenge

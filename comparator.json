@@ -1,0 +1,9 @@
+{
+  "challenge_module": "GPChallenge",
+  "solution_module": "GPSolution",
+  "theorem_names": [
+    "GPChallenge.vortex_filament",
+    "GPChallenge.vortex_filament_refined"
+  ],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}
