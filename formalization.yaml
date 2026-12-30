@@ -1,0 +1,249 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: >-
+    The vortex filament conjecture for the Gross–Pitaevskii equation in Lean 4
+  description: >-
+    A Lean 4 and Mathlib formalisation of the main results of M. del Pino, R. Juneman,
+    M. Musso and J. Wei, On the vortex filament conjecture for the Gross–Pitaevskii
+    equation, arXiv:2609.13078v1. The first theorem establishes a constructive version of
+    the vortex filament conjecture for the three-dimensional Gross–Pitaevskii equation, in
+    the following form: given any smooth binormal flow of closed embedded curves on a
+    compact time interval, there is a family of smooth finite-energy solutions whose
+    degree-one vortex filaments converge uniformly to the prescribed flow as the vortex core
+    size tends to zero. Near the filament, the solutions have the profile of the standard
+    planar degree-one vortex; away from it, their phase gradients converge to the
+    Biot–Savart field of the limiting curve. The second theorem gives a refined motion
+    law for the filaments, with explicit logarithmic corrections to the binormal flow.
+  authors: ["Rowan Juneman"]
+  responsible_maintainers: ["Rowan Juneman"]
+  license: "Apache-2.0"
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35Q56", "35Q55", "35B25", "35B40", "82D50"]
+
+sources:
+  - title: "On the vortex filament conjecture for the Gross–Pitaevskii equation"
+    authors: ["Manuel del Pino", "Rowan Juneman", "Monica Musso", "Juncheng Wei"]
+    id: "arXiv:2609.13078v1"
+    type: "paper"
+    location: >-
+      https://arxiv.org/abs/2609.13078v1; Theorem 1, and the refined motion law in the
+      introduction and at the end of Section 9
+    relationship: "formalizes"
+    note: >-
+      This is the paper being formalised. Its two main results are stated and proved in
+      Lean: Theorem 1 is the theorem GPChallenge.vortex_filament, and the refined motion law
+      is the theorem GPChallenge.vortex_filament_refined. The Lean proof follows the proof in
+      the paper as closely as possible; any errors or deviations are recorded in
+      notes/ERRATA_AND_DEVIATIONS.md. Rowan Juneman, the author of the formalisation, is one
+      of the authors of the paper.
+    author_endorsement: "participated"
+  - title: >-
+      Solvability for the Ginzburg–Landau equation linearized at the degree-one vortex
+    authors: ["Manuel del Pino", "Rowan Juneman", "Monica Musso"]
+    id: "doi:10.1016/j.jfa.2025.111105"
+    type: "paper"
+    location: >-
+      https://arxiv.org/abs/2410.12646 (J. Funct. Anal. 289 (2025) 111105)
+    relationship: "background"
+    note: >-
+      The solvability theory for the linearised planar equation, used in the inner
+      problem. Its formalisation, GLSolvability, is imported by the proof.
+    author_endorsement: "participated"
+  - title: >-
+      Minimality and non-degeneracy of degree-one Ginzburg–Landau vortex as a Hardy's type
+      inequality
+    authors: ["Manuel del Pino", "Patricio Felmer", "Michał Kowalczyk"]
+    type: "paper"
+    location: "Int. Math. Res. Not. 2004, no. 30, 1511–1527"
+    relationship: "background"
+    note: >-
+      Cited in the paper for the kernel of the quadratic form of the planar vortex
+      (Section 8). The formalisation does not assume it: the comparison that is needed is
+      proved directly from an identity for each angular mode (blueprint nodes M5, L1, L2).
+  - title: >-
+      Sul moto d'un liquido indefinito con un filetto vorticoso di forma qualunque
+    authors: ["Luigi Sante Da Rios"]
+    id: "doi:10.1007/BF03018608"
+    type: "paper"
+    location: "Rend. Circ. Mat. Palermo 22 (1906), 117–135"
+    relationship: "background"
+    note: "The original derivation of the binormal curvature flow for vortex filaments."
+  - title: >-
+      Rigorous and generalized derivation of vortex line dynamics in superfluids and
+      superconductors
+    authors: ["Tai-Chia Lin"]
+    id: "doi:10.1137/S0036139998341886"
+    type: "paper"
+    location: "SIAM J. Appl. Math. 60 (2000), no. 3, 1099–1110"
+    relationship: "background"
+    note: >-
+      An earlier derivation of binormal motion for a vortex line in a superfluid. The
+      paper describes it as conditional on an assumed description of the vortex core.
+  - title: "Vortex filament dynamics for Gross–Pitaevsky type equations"
+    authors: ["Robert L. Jerrard"]
+    type: "paper"
+    location: >-
+      Ann. Sc. Norm. Super. Pisa Cl. Sci. (5) 1 (2002), no. 4, 733–768;
+      https://www.numdam.org/item/ASNSP_2002_5_1_4_733_0/
+    relationship: "background"
+    note: >-
+      Proves the conjecture for round spheres of codimension two (circles in dimension
+      three), with partial results for more general initial data.
+  - title: "Vortex rings for the Gross–Pitaevskii equation"
+    authors: ["Fabrice Bethuel", "Giandomenico Orlandi", "Didier Smets"]
+    id: "doi:10.4171/JEMS/2"
+    type: "paper"
+    location: "J. Eur. Math. Soc. 6 (2004), no. 1, 17–94"
+    relationship: "background"
+    note: "Existence of travelling vortex rings, a symmetric case of filament motion."
+  - title: "Quantized vortex filaments in complex scalar fields"
+    authors: ["Robert L. Jerrard"]
+    type: "paper"
+    location: >-
+      Proceedings of the International Congress of Mathematicians, Seoul 2014, Vol. III,
+      789–810
+    relationship: "background"
+    note: "A survey of the vortex filament conjecture."
+  - title: "Adiabatic approximation for the motion of Ginzburg–Landau vortex filament"
+    authors: ["Jingxuan Zhang"]
+    id: "arXiv:2104.04984"
+    type: "paper"
+    location: "Comm. Math. Phys. 389 (2022), 1061–1085"
+    relationship: "background"
+    note: >-
+      Relates the Gross–Pitaevskii equation to the binormal curvature flow for filaments of
+      small curvature, at small but fixed eps.
+
+related_formalizations:
+  - id: "https://github.com/rjuneman/GLSolvability"
+    relationship: "builds-on"
+    note: >-
+      An earlier formalisation by the same author: existence, uniqueness and
+      nondegeneracy of the planar degree-one vortex, and the solvability theory of
+      arXiv:2410.12646. It is imported by the proofs only, pinned to commit
+      26bd99d58daeebddb83572b0abe09775420107ae. GPChallenge.lean imports only Mathlib.
+
+status:
+  scope: >-
+    Complete for the two statements of GPChallenge.lean: Theorem 1 of the paper and the
+    refined motion law. Both hold for every admissible flow, every uniform tube radius
+    rho_0 of it and every function w satisfying the profile equation and its boundary
+    conditions. That such a rho_0 exists is proved in the library, and that w exists and is
+    unique is proved in GLSolvability. No result is assumed from the literature. Theorems 2,
+    3 and 4 of the paper are also proved in the library, but they are not among the
+    statements compared. For Theorem 3, smooth dependence on the initial curve is proved
+    along families of initial curves, with a construction for each family, instead of for
+    one construction on a whole neighbourhood; the main results do not use this part.
+    Corollary 9.1 is proved for smooth forcings only, which is all its use requires. The
+    moment bound in Lemma 3.4, which no later proof uses, is not formalised.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: ["propext", "Classical.choice", "Quot.sound"]
+  main_results:
+    - declaration: "GPChallenge.vortex_filament"
+      file: "GPSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+    - declaration: "GPChallenge.vortex_filament_refined"
+      file: "GPSolution.lean"
+      sorry_count: 0
+      axioms: ["propext", "Classical.choice", "Quot.sound"]
+      comparator_config: "comparator.json"
+
+fidelity:
+  divergences: >-
+    (1) The tube radius rho_0 and the profile w are hypotheses of the theorems, not
+    constructed in them; both are known to exist (see scope). (2) The threshold also
+    satisfies eps_0 < e^(-2), as in Theorem 2 of the paper. (3) Degree one is stated on the
+    normal planes of the filament: an isolated zero around which the argument increases by
+    2 pi. (4) The phase beta_eps is required to be periodic along the filament, which the
+    paper does not say explicitly. (5) Convergence away from the filament is stated on
+    compact subsets of R^3 x [0, T] that do not meet the limiting curve, and includes that
+    u_eps is nonzero there for small eps. (6) The refined motion law, which the paper
+    states in the introduction and at the end of Section 9, is a theorem of its own. The
+    solutions may depend on q, and the power of |log eps| is a separate constant b_q.
+    (7) The finite part of the Biot–Savart integral is written in the fixed parameter
+    instead of arclength; the library proves that the two forms agree. (8) Since Lean gives
+    a non-existent integral the value 0, the refined law also asserts that its integrals
+    exist and that w(delta/eps) > 0. (9) Three minor errors in the paper are corrected: two
+    sign errors in proofs, and an estimate in Lemma 5.4 stated without its range of x. None
+    affects Theorems 1–4 or the refined motion law. notes/ERRATA_AND_DEVIATIONS.md records
+    all of these, and where the Lean proofs differ from the paper's.
+
+automation:
+  methods:
+    - method: "manual"
+      prompting_notes: >-
+        Rowan Juneman, an author of the formalised paper, approved the statements in
+        GPChallenge.lean and the first version of the blueprint before work on the proofs
+        began, and decided on the repairs and changes of argument recorded in
+        notes/ERRATA_AND_DEVIATIONS.md.
+    - method: "agent"
+      models: ["claude-opus-5-6"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Run with extra high reasoning effort. Claude revised the blueprint and wrote the
+        formal statements in GPChallenge.lean. It then orchestrated the proofs: it
+        formulated the Lean statements for the steps of the blueprint, divided the work into
+        about 200 written assignments, checked, integrated and committed the results, and
+        wrote some of the proofs.
+      cost:
+        wall_time: "26–29 December 2026, for the proofs"
+    - method: "agent"
+      models: ["gpt-6.2-sol"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Three workers, run with low, medium and high reasoning effort, wrote most of the
+        proofs from assignments giving the relevant passage of the paper, the Lean statements
+        to be proved, which they could not change, and the results they could use. They also
+        reviewed plans, statements and proofs written by Claude.
+    - method: "agent"
+      models: ["gpt-6.3-astra"]
+      framework: "OpenAI Codex"
+      tool_setup: >-
+        Wrote the first draft of the blueprint, with medium reasoning effort.
+  notes: >-
+    The full account is in README.md, under "How this formalisation was made". Correctness
+    of the proofs rests on Lean's kernel and on the comparator, which passed on 29 December
+    2026 at commit bbd3a77; no Lean or Lake file has changed since.
+
+review:
+  status: "statements checked by a source author and by AI agents"
+  reviewers:
+    - "Rowan Juneman (author of the formalised paper and of the formalisation)"
+    - "claude-opus-5-6 (Claude Code)"
+    - "gpt-6.2-sol (OpenAI Codex)"
+  notes: >-
+    The proofs are verified by Lean's kernel, so review concerned the fidelity of the
+    statements. Rowan Juneman checked the definitions and theorems in GPChallenge.lean
+    against the paper and the informal statements (notes/informal-statements.tex). Claude
+    reviewed the proofs of the Codex workers, and the workers reviewed plans, statements and
+    proofs written by Claude. No independent human reviewer has checked the statements.
+
+alignment:
+  namespace: "GPChallenge"
+  statements:
+    - source: "del Pino–Juneman–Musso–Wei, Theorem 1"
+      lean: "GPChallenge.vortex_filament"
+      module: "GPChallenge"
+      status: "proved"
+      note: "With the conventions listed under fidelity."
+    - source: >-
+        del Pino–Juneman–Musso–Wei, refined motion law (introduction and end of Section 9)
+      lean: "GPChallenge.vortex_filament_refined"
+      module: "GPChallenge"
+      status: "proved"
+      note: >-
+        For each q, one family of solutions has all the conclusions of Theorem 1 and the
+        bound in H^q.
+
+acknowledgements: >-
+  Built on Lean 4, Mathlib and GLSolvability; checked with Lean's comparator. The workflow
+  draws on Scott Armstrong's talk slides "Agentic workflows for math research in late 2026"
+  and on "A Beginner's Guide on How to Autoformalize Mathematics in Lean" by Lukas Liehr,
+  David Muñoz-Lahoz and Mitchell A. Taylor.
