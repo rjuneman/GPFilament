@@ -44,7 +44,7 @@ $$
 
 for as long as the curve remains smooth and free of self-intersections.
 
-The paper establishes a constructive form of this conjecture for general filament geometries. Given any smooth binormal flow of embedded closed curves on $[0, T]$, the authors construct smooth finite-energy solutions carrying a single degree-one vortex filament that converges uniformly to the prescribed flow as $\varepsilon \to 0$. At distances of order $\varepsilon$ from the filament, the solution is modelled in each normal plane on the planar degree-one Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$, satisfying
+The paper establishes a constructive form of this conjecture for general filament geometries. Given any smooth binormal flow of embedded closed curves on $[0, T]$, the authors construct smooth finite-energy solutions carrying a single degree-one vortex filament that converges uniformly to the prescribed flow as $\varepsilon \to 0$. At distances of order $\varepsilon$ from the filament, the solution is modelled in each normal plane on the planar degree-one Ginzburg–Landau vortex $W(y) = w(r)e^{i\theta}$ satisfying
 
 $$
 \Delta W + (1 - |W|^2) W = 0 \quad \text{in } \mathbb{R}^2, \qquad w(0) = 0, \qquad w(r) \to 1 \enspace (r \to \infty).
@@ -203,8 +203,7 @@ started by hand. With Lean and Mathlib v4.37.0 it passed on 29 Dec 2026
 runner, on which nothing of this project had been compiled, `lake comparator` built both files in its bubblewrap sandbox,
 compiling the library from scratch. It confirmed that the two theorems prove the statements of `GPChallenge.lean`, use
 only `propext`, `Quot.sound` and `Classical.choice`, and are accepted by the Lean kernel. The whole run took about 75
-minutes. Only Lean's own kernel was used, not the additional checkers of `--paranoid`. The downloaded Mathlib cache is
-trusted.
+minutes. Only Lean's own kernel was used, not the additional checkers of `--paranoid`. 
 
 ## How this was made
 
