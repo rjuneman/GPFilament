@@ -1,37 +1,55 @@
-# GPFilament blueprint (dependency map)
+# Blueprint of the formalisation
 
-The two public statements are in [GPChallenge.lean](../GPChallenge.lean), which compiles with Lean 4.37.0 and Mathlib v4.37.0; the proofs there are placeholders. [GPSolution.lean](../GPSolution.lean) proves both from the library. All 105 nodes below are proved. The graph includes the analytic results cited by the paper, which are proved here or imported from verified code.
+This file explains how the Lean proof is organised and how it follows the paper *On the vortex filament conjecture for the Gross–Pitaevskii equation* by del Pino, Juneman, Musso and Wei ([arXiv:2609.13078v1](https://arxiv.org/abs/2609.13078v1)). The proof is divided into 105 *nodes*: definitions, results of the paper, and auxiliary results needed to prove them. For each node, the blueprint gives a short statement, its source, the nodes it depends on, a sketch of the proof, and the name and file of its main Lean declaration. The reader can use it to find where a result of the paper is proved in Lean, or to follow the argument without reading the Lean code.
 
-This blueprint was developed together with the proofs. The author approved a first version, with 95 nodes, before work on the proofs began. As the proofs were written, ten nodes were added, and many statements, dependencies and proof sketches were revised to match what was proved. This is the final version. The differences between the formalisation and the paper are recorded in [ERRATA_AND_DEVIATIONS.md](ERRATA_AND_DEVIATIONS.md).
+The aim is to prove the two theorems stated in [`GPChallenge.lean`](../GPChallenge.lean): `vortex_filament` (node F9), which is Theorem 1 of the paper, and `vortex_filament_refined` (node F10), which adds the refined law for the filament motion. The other nodes lead up to these theorems or formalise further results of the paper. All 105 nodes are proved. Results that the paper cites from the literature are also proved here, or taken from Mathlib or from [GLSolvability](https://github.com/rjuneman/GLSolvability), an earlier formalisation of the theory of the planar degree-one vortex.
 
-- [Paper v1](https://arxiv.org/abs/2609.13078v1) by del Pino, Juneman, Musso and Wei. The index gives the starting line of each numbered statement in `filament_dynamics_final.tex` from the [v1 source](https://arxiv.org/src/2609.13078v1).
-- [Informal statements](informal-statements.tex). A and B are public. I–III are internal.
-- [GLSolvability model](https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/notes/BLUEPRINT.md) and [statement file](https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/Challenge.lean). Identifiers prefixed by GL refer to that blueprint only.
+The blueprint was developed together with the proofs. The author approved a first version, with 95 nodes, before work on the proofs began. As the proofs were written, ten nodes were added, and many statements, dependencies and proof sketches were revised to match what was proved. This is the final version.
 
-## 1. Reading the map
+The blueprint refers to four other documents:
 
-`Uses` gives the mathematical prerequisites of a statement and its proof together, and in A10 also the companion result A11 on the variations of the initial curve, which the proofs for one initial curve do not need. Read a numbered node with the full hypotheses, norms and quantifiers of the cited result. Its short statement identifies the role and principal bound. For Lemma 6.2 read A2 and A3 jointly. The files group related declarations. `Uses` does not record what Lean uses: the Lean proofs of the two main theorems use the main statements of 84 of the 105 nodes. This blueprint uses the paper's notation K and V for what the note calls J and Ũ.
+- **The paper**, also called *GP*. The numbers of sections, equations and results are those of version 1 on arXiv. Line numbers refer to the file `filament_dynamics_final.tex` in its [source](https://arxiv.org/src/2609.13078v1).
+- **The note**, [`informal-statements.tex`](informal-statements.tex), which states the results in ordinary mathematical language. The two main theorems are called Targets A and B there, and the three main steps of the proof are Internal results I–III.
+- **The GLSolvability blueprint**, in [this version](https://github.com/rjuneman/GLSolvability/blob/26bd99d58daeebddb83572b0abe09775420107ae/notes/BLUEPRINT.md). Its nodes are cited with the prefix GL: for example, GL F7 is node F7 of that blueprint, not of this one.
+- **The list of errata and deviations**, [`ERRATA_AND_DEVIATIONS.md`](ERRATA_AND_DEVIATIONS.md), which records the errors found in the paper and the places where the formalisation differs from it.
 
-| Note | Paper | Node | Content |
+## 1. How to read the blueprint
+
+Sections 2–4 explain the main design decisions, the use of GLSolvability, and which nodes correspond to each numbered result of the paper. Sections 5–16 contain the nodes, grouped by subject. The letter in the name of a node indicates its group: for example, the nodes on the wave equation are W1–W8. Each node has the following entries:
+
+- **Lean:** the main declaration and the file that contains it.
+- **Source:** the corresponding place in the paper, the note or the GLSolvability blueprint.
+- **Statement:** a short description of the result. The full hypotheses, norms and quantifiers are in the Lean statement, which [`GPSignatures.lean`](../GPSignatures.lean) repeats for every node.
+- **Uses:** the nodes on which the statement and its proof depend.
+- **Proof sketch:** the main steps of the proof.
+- **Status:** the date on which the node was proved, and the axioms on which the Lean proof depends. These are always Lean's three standard axioms.
+
+The entry **Uses** describes the mathematical argument, which is not always the same as what Lean uses. The Lean proofs of the two main theorems use the main statements of 84 nodes; the other 21 are proved as well, because they are part of the paper. In A10, **Uses** also lists the companion result A11 on variations of the initial curve, which the proofs for one initial curve do not need.
+
+The principal results are found in the following nodes:
+
+| Result | Paper | Note | Node |
 |---|---|---|---|
-| A | Theorem 1 | F9 | Public existence and joint limits |
-| B | Introduction and end of §9 | F10 | Refined motion of the zero curve in A |
-| I | Theorem 2 | C12 | Corrected curve in the fixed gauge |
-| II | Theorem 3 | A10 | Finite approximation with construction witnesses |
-| III | Theorem 4 and Lemma 8.12 | L18 | Uniform inverse estimate along those witnesses |
+| Existence of solutions whose filaments converge to the given flow | Theorem 1 | Target A | F9 |
+| Refined law for the filament motion | Introduction and end of §9 | Target B | F10 |
+| Existence of the corrected curve on the whole time interval | Theorem 2 | Internal result I | C12 |
+| Approximate solutions of arbitrary order | Theorem 3 | Internal result II | A10 |
+| Linear estimate around these approximations, uniform in ε | Theorem 4 and Lemma 8.12 | Internal result III | L18 |
 
-Run `python3 scripts/check_blueprint.py` from the project root. It checks identifiers, dependencies, coverage and reachability, and that the dependencies between nodes and between files have no cycles. The order below is thematic. The checker also prints an order in which each node comes after the nodes it uses.
+The notation follows the paper. In particular, K and V are the quantities that the note calls J and Ũ.
+
+The script `scripts/check_blueprint.py` checks the structure of this file, but not the Lean proofs. It confirms that every dependency refers to an existing node, that there are no circular dependencies, that the index in Section 4 agrees with the sources of the nodes, and that the main theorems depend on every node except the side result G5. It also prints an order in which each node comes after the nodes it uses.
 
 ## 2. Design decisions
 
-1. The two declarations in `GPChallenge` are the public specification. Both results assume an admissible flow, a uniform tube radius ρ₀ for it and a degree-one profile w, with an additional natural number q in B. The proofs do not have to show that ρ₀ and w exist, but G2 gives ρ₀ for every admissible flow and GLSolvability gives w. The unit circle moving along its axis is an admissible flow, so neither theorem is vacuous.
+1. The two theorems in `GPChallenge` fix what is to be proved. Both results assume an admissible flow, a uniform tube radius ρ₀ for it and a degree-one profile w, with an additional natural number q in B. The proofs do not have to show that ρ₀ and w exist, but G2 gives ρ₀ for every admissible flow and GLSolvability gives w. The unit circle moving along its axis is an admissible flow, so neither theorem is vacuous.
 2. Closed curves are periodic functions on ℝ, and derivatives are real Fréchet derivatives. The given flow and the corrected one have constant speed in s ∈ 𝕋_L, and their evolution laws differentiate in time at fixed s; the length is recorded separately. The true zero curve inherits its parameter from the last approximation. The tangential mean is tracked even though the final image forgets it. The core moment constant is kept distinct from the evolution coefficient ε²Λ. Estimates that compare members of a family with parameters in a set K assume that K is convex and has unique derivatives: on a disconnected set, smoothness within K does not bound differences.
 3. The construction is data that A10, L4–L18 and F2–F8 share. Its finitely many stages are recorded together, and their estimates follow by induction. Separate existential statements for the residual and for the linear estimate could refer to different backgrounds.
 4. The main theorems use one fixed initial curve. The variations of the approximations with the initial curve are a separate result, A11. The material derivative is distinguished from the time derivative at a fixed Cartesian position.
 5. The rate in the linear estimate is fixed before the orders N and M of the approximation. `exact_solution` then says that all sufficiently large orders serve for a given accuracy; its proof makes its own choice, not (9.4) of the paper.
 6. Smooth solutions are distinguished from mild solutions in the energy class. For general forcings a bound by an integral in time comes first, and the bound of the supremum follows from it. The solution of the nonlinear equation is proved to be smooth at fixed ε (F3).
 
-#### How the two public statements fit together
+#### How the two main theorems fit together
 
 | Lean declaration or predicate | Proof nodes | Mathematical meaning |
 |---|---|---|
