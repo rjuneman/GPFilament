@@ -205,11 +205,29 @@ compiling the library from scratch. It confirmed that the two theorems prove the
 only `propext`, `Quot.sound` and `Classical.choice`, and are accepted by the Lean kernel. The whole run took about 75
 minutes. Only Lean's own kernel was used, not the additional checkers of `--paranoid`. 
 
-## How this was made
+## How this formalisation was made
 
-The first drafts of the statements and the blueprint were written by OpenAI Codex. The author then revised them with
-Claude, approving each change. Most of the Lean proofs were written by OpenAI Codex and reviewed by Claude, and the rest
-were written by Claude.
+The formalisation was carried out by AI coding agents under the author's direction.
+
+**Statements and blueprint.** The first draft of the blueprint was written by OpenAI Codex (`gpt-6.3-astra`, medium
+reasoning effort). This was then revised by Claude Code, which also wrote the formal statements in `GPChallenge.lean`.
+The author approved both before work on the proofs began.
+
+**Proofs.** Claude Code (`claude-opus-5-6`, extra high reasoning effort) orchestrated the work. It formulated the Lean
+statements for the steps of the blueprint, divided the work into about 200 written assignments, checked and integrated
+the results, and committed each step. The assignments were carried out by three OpenAI Codex workers (`gpt-6.2-sol`, at
+low, medium and high reasoning effort), with the hardest proofs going to the highest effort. A typical assignment gave
+the relevant passage of the paper, the Lean statements to be proved, which the worker was not allowed to change, and the
+results that could be used. The Codex workers wrote most of the proofs, and Claude wrote the rest. Claude reviewed the
+workers' proofs, and the workers in turn reviewed plans, statements and proofs written by Claude.
+
+**Decisions of the author.** The formalisation follows the proof in the paper as closely as possible. Repairs to that
+proof and changes of its argument were submitted to the author for approval, and are recorded in
+[`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md).
+
+Several aspects of the process draw on Scott Armstrong's talk slides “Agentic workflows for math research in late 2026”
+and “A Beginner’s Guide on How to Autoformalize Mathematics in Lean” by Lukas Liehr, David Muñoz-Lahoz, and Mitchell A.
+Taylor.
 
 ## License
 
