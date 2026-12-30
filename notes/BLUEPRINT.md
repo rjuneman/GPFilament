@@ -259,7 +259,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 ## 8. Phase and projection
 
 ### P1 — Solid-angle phase
-- **Lean:** `GPFilament.solid_angle_phase` · `GPFilament/Phase/SolidAngle.lean`
+- **Lean:** `GPFilament.solid_angle_phase` · `GPFilament/Phase/SolidAnglePhase.lean`
 - **Source:** Lemma 3.1
 - **Statement:** Off a closed curve there is a smooth unit phase e^{iφ} with φ → 0 at infinity. Its phase gradient is the half-normalised Biot–Savart field, φ is harmonic, and the derivatives in time and in the parameters are the integral (`phasetexact`). The degree one around the curve follows in I1 from P2.
 - **Uses:** D4, P2, P3
@@ -465,7 +465,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Status:** proved (27 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### C17 — Scaled estimates in time for linear systems
-- **Lean:** `GPFilament.time_scaled` · `GPFilament/Curve/TimeScaled.lean`
+- **Lean:** `GPFilament.time_scaled` · `GPFilament/Curve/TimeScaledSystem.lean`
 - **Source:** Proposition 4.8, time reconstruction
 - **Statement:** A solution of a linear system on the side of Fourier coefficients, of order α ≥ 2 in space, whose coefficients are at most Kμ^{2j+q} in weight 2j+q and whose space norms are at most Aμ^q, has time derivatives at most CAμ^{αj+q}. Matrices keep such bounds, and derivatives of the conjugates with translations give the bounds of the coefficients.
 - **Uses:** C5
@@ -625,7 +625,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### I3 — Planar inverse up to a matching radius
-- **Lean:** `GPFilament.matching_inverse` · `GPFilament/Inner/Matching.lean`
+- **Lean:** `GPFilament.matching_inverse` · `GPFilament/Inner/MatchingInverse.lean`
 - **Source:** Lemma 5.3
 - **Statement:** Let 𝓛_Wφ = Δφ + (1 − |W|²)φ − 2 Re(W̄φ)W. Let χ be the radial cutoff of I2, with R for R_ε. When the two real translation moments of χh vanish, the normalised linear inverse of I4 for p = 0 solves 𝓛_Wφ = −χh on the plane, so 𝓛_Wφ = −h for r ≤ 7R/8, with φ(0) = 0 and Re ∫_{B₂} φ·conj(iW) = 0. If h satisfies (5.15) and (5.16) through order 4m + 20, then D^jφ is bounded by C C_h ℓ(R)² ℓ(r)^L (1 + r)^(−j) on the whole plane for j ≤ m. The inverse maps smooth families to smooth families and commutes with the derivatives in the parameters. Projection to the mean phase keeps all orders. A source of the orders −3, −1 without mean phase gives a correction of the orders −1, −1 up to logarithms (behind (5.36)).
 - **Uses:** I4
