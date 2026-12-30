@@ -145,6 +145,8 @@ In `vortex_filament_refined`, `SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a 
   the other 21 are proved as well, because they are part of the paper.
 - [`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md): errors found in the paper, and where the
   formalisation differs from it.
+- [`formalization.yaml`](formalization.yaml): a summary of the project, its sources and its status in a standard
+  machine-readable format.
 
 ## How to verify
 
