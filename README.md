@@ -140,9 +140,9 @@ In `vortex_filament_refined`, `SolvesRefinedLaw L T δ ε w γ₀ (γ₁ ε) (a 
 - [`GPSignatures.lean`](GPSignatures.lean): the main statement of each step of the proof.
 - [`notes/informal-statements.tex`](notes/informal-statements.tex): the same statements in ordinary mathematical
   language, with the main results used to prove them.
-- [`notes/BLUEPRINT.md`](notes/BLUEPRINT.md): the plan of the proof, in 105 steps. The Lean proofs of the two main
-  results use the main statements of 84 of these steps; the other 21 are proved as well, because they are part of the
-  paper.
+- [`notes/BLUEPRINT.md`](notes/BLUEPRINT.md): the blueprint of the proof, in 105 steps, drafted before the proofs and
+  revised while they were written. The Lean proofs of the two main results use the main statements of 84 of these steps;
+  the other 21 are proved as well, because they are part of the paper.
 - [`notes/ERRATA_AND_DEVIATIONS.md`](notes/ERRATA_AND_DEVIATIONS.md): errors found in the paper, and where the
   formalisation differs from it.
 
