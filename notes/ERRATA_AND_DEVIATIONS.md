@@ -245,7 +245,9 @@ are items 4, 17, 18, 31, 37 and 47.
 7. **Lemma 4.2** (node C3; *proved*). The frame is not found by parallel transport from one point. A
    reference frame is projected to the normal plane and then rotated by the mean-zero primitive of
    its connection. This construction commutes with translations, as item 5 requires. The gauge
-   differs from the paper's.
+   differs from the paper's. Likewise, the periodic frame of a family of curves (node G1) is
+   constructed at `t = 0` and then transported in parallel in time; the paper chooses the holonomy
+   angle smoothly in time.
 8. **Lemma 4.3** (node C4; *proved*). With divided differences the integrand of the finite part is
    `(G(h) − G(0))/|h|` with `G` smooth. It converges absolutely, so no symmetric truncation is
    needed. The derivative of the normal projection is treated separately.

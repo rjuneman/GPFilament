@@ -151,7 +151,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Note §1
 - **Statement:** The definitions `IsVortexProfile` and `vortex`, copied from `GPChallenge.lean`. They are the same as in GLSolvability, so its results can be used. They give smoothness of W, a positive right derivative of w at 0, and differentiated radial asymptotics.
 - **Uses:** none
-- **Proof sketch:** Pass between the two copies by unfolding the definitions. Derive missing high derivatives by differentiating the radial ODE away from zero. Check the extension at zero separately.
+- **Proof sketch:** The two copies of the definitions agree by unfolding, so GLSolvability gives 0 < w < 1, smoothness, w′(0) > 0 and the expansion at infinity. The decay of all derivatives follows by induction on the order. The differentiated equation for 1 − w first gives a weaker rate, which is enough for the nonlinear terms and the commutator; comparison for the linear equation with positive mass then gives the full rate.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### D4 — Conclusions of Theorem 1
@@ -220,7 +220,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** §1
 - **Statement:** Every family of embedded closed curves, in particular every reference flow, has a smooth oriented periodic frame, including at zero curvature.
 - **Uses:** D1
-- **Proof sketch:** Solve normal parallel transport from a time-dependent initial basis. Lift the holonomy angle along time and distribute the compensating rotation over one period.
+- **Proof sketch:** At t = 0 a unit normal is transported in parallel along the curve. After one period it has turned by an angle α in the normal plane, and a further rotation by −αs/L makes it periodic. For each s this normal e₁ is then transported in parallel in time; by uniqueness it stays periodic, of unit length and normal to the curve. The second vector is τ × e₁. The construction does not divide by the curvature, which may vanish.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### G2 — Uniform tube
@@ -236,7 +236,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** §3
 - **Statement:** The normal coordinates (s, z) are smooth functions of (x, t) in the tube, up to the end points in time, where s is locally a real number that represents the point of the circle. Formulas for the metric, volume, Laplacian and fixed-space time derivative in a moving periodic tube.
 - **Uses:** G1, G2, D2
-- **Proof sketch:** Differentiate the chart and invert its triangular frame matrix. Keep the angular connection in both horizontal derivatives.
+- **Proof sketch:** The derivative of the chart (s, z) ↦ γ + z₁e₁ + z₂e₂ is triangular in the frame, with the factor λh > 0 in the tangential direction, and by G2 the chart is a bijection onto the tube. The formulas for the gradient, the Laplacian and the volume follow by the chain rule and a change of variables; the rotation of the frame along the curve enters through the horizontal derivative. A smooth extension of the frame in time gives smooth coordinates up to the end points in time. By the chain rule, the time derivative at a fixed point of space is the one at fixed (s, z) minus the terms from the motion of the curve and the rotation of the frame.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### G4 — Positive local degree
@@ -244,7 +244,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** §9 winding
 - **Statement:** A C¹ map from a neighbourhood of zero in the oriented plane vanishing there with positive Jacobian has winding one on all sufficiently small circles.
 - **Uses:** D4
-- **Proof sketch:** Use the least expansion of the derivative to construct a nonvanishing straight homotopy. Deform the positive linear map to a rotation and prove homotopy invariance by argument lifting.
+- **Proof sketch:** Identify the plane with ℂ and write the derivative at zero as pζ + qζ̄. Its Jacobian is |p|² − |q|² > 0, so |q| < |p|. On a small circle of radius r the quotient f/(r p e^{iθ}) therefore stays in the right half-plane, and θ + arg p plus the argument of this quotient is a continuous argument of f, which increases by 2π.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### G5 — Integral periods
@@ -252,7 +252,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** §3 phase input
 - **Statement:** The circulation of the half-normalised Biot–Savart field along any disjoint smooth closed loop belongs to 2πℤ.
 - **Uses:** D1
-- **Proof sketch:** Use the difference-direction map on the product torus. Compute the pullback of spherical area with the correct orientation and prove the degree integration formula. Fix the meridian sign by the straight-line integral.
+- **Proof sketch:** The circulation is half the signed area of the map from the product torus to the sphere given by the normalised difference of the two curves. Regard this map as one into the unit imaginary quaternions, and lift it to the unit quaternions on a disc that contains a rectangle of periods. There the area density is a multiple of an exterior derivative, so the area is a boundary integral; comparison of the lifts on opposite edges and at the corners shows that it belongs to 4πℤ. The circulation 2π around a straight line is computed separately and confirms the sign.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 
@@ -269,9 +269,9 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 ### P2 — Local Biot--Savart expansion
 - **Lean:** `GPFilament.biot_savart_expansion` · `GPFilament/Phase/Expansion.lean`
 - **Source:** Lemma 3.2
-- **Statement:** Separate the angular singularity, curvature logarithm, finite part and directional term with the differentiated remainder of Lemma 3.2, for the Biot–Savart integral and uniformly for bounded families of curves with parameters.
+- **Statement:** Near the curve the Biot–Savart integral is the sum of the angular singularity, the logarithmic curvature term, the finite part and a term that depends on the direction, with a remainder that has the differentiated bounds of Lemma 3.2. The bounds are uniform for bounded families of curves with parameters.
 - **Uses:** G3, C4
-- **Proof sketch:** Split the arclength integral at a fixed distance. Subtract the tangent and quadratic jets before differentiating the near integral. Pair opposite offsets.
+- **Proof sketch:** Subtract from the integrand a model kernel, which is built from the first two derivatives of the curve at the nearest point and has explicit integrals. These give the angular singularity, the logarithm and the directional term; the odd terms vanish on the symmetric interval. After rescaling by |z| + |h|, where h is the offset along the curve, the rest is a smooth function on a compact set, which bounds all its derivatives. Its value on the curve gives the finite part, and the difference from this value is the remainder.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### P3 — Local expansion of the time derivative of the phase
@@ -279,7 +279,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Lemma 3.3
 - **Statement:** The time derivative of the phase at a fixed point, including the moving angular pole and logarithmic coefficient, for the integral (`phasetexact`) and uniformly for bounded families.
 - **Uses:** G3, C4
-- **Proof sketch:** Differentiate the surface flux by Stokes. In the near integral isolate the even quadratic numerator and control the odd terms by symmetry.
+- **Proof sketch:** The integral over the curve that represents the time derivative of the phase (see P1) contains the velocity of the curve. Replace this velocity by its value at the nearest point: this gives minus the scalar product of that value with the Biot–Savart field, which is expanded as in P2. The difference of the two velocities cancels one order of the singularity. Its leading part is odd in the offset and integrates to zero, and the rest is bounded as in P2.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### P4 — Uniform remainder in the translation projection
@@ -311,7 +311,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 ### N1 — Newton step
 - **Lean:** `GPFilament.NashMoser.IsTameProblem.step_low` · `GPFilament/NashMoser/Step.lean`
 - **Source:** §4 inverse theorem input
-- **Statement:** For a map on the chosen scales with uniform smooth tame bounds and two-sided tame derivative inverse, derive one smoothed Newton step with separate low error and high increment estimates.
+- **Statement:** For a map on graded spaces with uniform smooth tame bounds and a two-sided tame inverse of its derivative, one smoothed Newton step preserves the bounds in the low grades (`step_low`) and gives, in every grade, bounds for the new residual and for the increment (`step_growth`, `step_tame`).
 - **Uses:** none
 - **Proof sketch:** Solve the linear equation at the smoothed point, where the inverse is exact. The new residual is the quadratic Taylor error and the error of smoothing the new point.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
@@ -319,17 +319,17 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 ### N2 — Newton convergence
 - **Lean:** `GPFilament.NashMoser.newton_convergence` · `GPFilament/NashMoser/Iteration.lean`
 - **Source:** §4 inverse theorem input
-- **Statement:** Exhibit indices and a smoothing sequence giving a uniform positive data radius, summable increments in every fixed norm and residual tending to zero.
+- **Statement:** Let the tame constants, the radius of the ball and a size η be given. There are δ > 0 and constants B_n, the same for all problems with these constants, such that Φ(u) = d has a solution whenever d − Φ(0) is at most δ in grade 1 and at most 1 in grade 24. The solution is at most η in grade 2, and at most B_n(1 + m) in grade n, where m is the norm of d − Φ(0) in grade n + 10.
 - **Uses:** N1
-- **Proof sketch:** Close the low and high recurrences with a rapidly increasing frequency sequence. Bootstrap higher estimates using smooth data. Track exactly which constants fix the initial smallness threshold.
+- **Proof sketch:** Apply N1 with the smoothing parameters θ_k = q_k², where q_{k+1} = q_k^{3/2} and q₀ is large, depending only on η and the tame constants. By induction the low grades stay bounded, and the residual in grade 1 is at most q_k⁻²⁰. In a high grade the iterates grow at most like q_k¹²; together with the decay in grade 1 this makes the residuals and the increments decay geometrically in every grade. By completeness the iterates converge, and the residual of the limit is zero.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### N3 — Inverse dependence
 - **Lean:** `GPFilament.NashMoser.inverse_c2` · `GPFilament/NashMoser/Smooth.lean`
 - **Source:** §4 inverse theorem input
-- **Statement:** In a ball of grade 2, prove injectivity and the tame difference estimate of Corollary 4.9 (`inverse_dependence`). For data that are C² in a parameter in every grade, such as d + a h₁ + b h₂, prove that the solution is C² in the parameter in every grade, in the operator norm, with the derivatives given by the differentiated equations (`inverse_c2`).
+- **Statement:** In a ball of grade 2 the solution is unique, and the tame difference estimate of Corollary 4.9 holds (`inverse_dependence`). For data that are C² in a parameter in every grade, such as d + a h₁ + b h₂, the solution is C² in the parameter in every grade, in the operator norm, and its derivatives solve the differentiated equations (`inverse_c2`).
 - **Uses:** N2
-- **Proof sketch:** Apply the tame inverse estimate to differences with the integrated Taylor error. Interpolate to absorb the low error. Use the inverse identity for successive derivatives.
+- **Proof sketch:** For two points u and v of the ball, apply the exact inverse at v to the Taylor formula for Φ(u) − Φ(v). In the low grades the quadratic error is absorbed because the ball is small, and the resulting estimate then bounds this error in grade n. The first derivative of the solution z is z′h = Ψ(z)(d′h), and the second is z″(k, h) = Ψ(z)(d″(k, h) − Q(z)(z′k, z′h)), where Ψ is the inverse and Q the second derivative of Φ. The difference estimate and the tame bounds show that these are its derivatives in every grade.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 
@@ -380,7 +380,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Proposition 4.5
 - **Statement:** On the side of Fourier coefficients the linearised normal field is i b_n(ϑ) on y₁+iy₂ and −i b_n(−ϑ) on y₁−iy₂, plus the transport −n_Γ ∂/ℓ, plus the logarithmic term with the matrix J(kkᵀ/2 − 3|k|²I/4), plus a remainder that is a smooth function of six derivatives of the curve in C⁰ with values in the bounded operators of C5.
 - **Uses:** C2, C4, C5, G3
-- **Proof sketch:** Compute the cubic chord and quadratic tangent terms jointly. Include the constant-speed lift before collecting the even kernel. Test straight and circular jets.
+- **Proof sketch:** Expand the coefficients of the integrand to third order in the offset, with the constant-speed lift included. The even part of the logarithmic term gives ½kkᵀ − ¾|k|²I. The remainder is a sum of products of operators that depend smoothly on the jet and commute with translations; the logarithm enters it only through a bounded multiplier that is smooth in ϑ.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### C7 — Tame field bounds and logarithmic quadratic estimate
@@ -396,7 +396,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Lemma 4.7
 - **Statement:** At an arbitrary path of small graphs the linearised equation becomes, in the frame of the loop and with the mean tangential mode, a system of the form of C9 with Λ = |log ε|. The change of coordinates and the bounded part are smooth functions of the jets in C⁰ with values in the bounded operators, on an open set that has the jets of all these paths in a closed subset.
 - **Uses:** C1, C3, C6, C7, C9
-- **Proof sketch:** Differentiate the moving coordinate map as well as the vector field. Retain terms proportional to the background defect.
+- **Proof sketch:** The operator from the coordinates of the loop to those of the background is close to the identity, and the change of coordinates is its inverse; both preserve the mean tangential mode. Differentiate this inverse along the path together with the solution. Its own time derivative is a separate term of the bounded part, so the path need not solve the curve equation. The derivative of the vector field is given by C6.
 - **Status:** proved (27 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### C9 — Linear curve energy
@@ -436,7 +436,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Corollary 4.9
 - **Statement:** Over a background that solves the binormal flow the residual at the origin is O(1/|log ε|) in every grade. For small forcing and initial data there is a unique solution in a fixed ball, with a tame estimate for differences; data that are C² in a parameter give solutions that are C² in it, in every grade.
 - **Uses:** C10, C11, C15, N3
-- **Proof sketch:** Integrate the derivative along a segment in the common data neighbourhood. Record the extra derivative reserve for two variations.
+- **Proof sketch:** Apply N3 to the problem of C11 with the inverse of C10, and choose the ball for existence inside the ball for uniqueness. The estimate for existence has a constant term; the difference estimate, applied to the solution and the zero graph, removes it. The residual at the origin is O(1/|log ε|) by C15, because the binormal flow solves the leading part of the equation.
 - **Status:** proved (27 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### C14 — Vector-area conservation
@@ -444,7 +444,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Lemma 4.10
 - **Statement:** The corrected velocity of any loop of constant speed does not change its vector area; so the vector area of a solution of the refined law is constant.
 - **Uses:** D1, C4
-- **Proof sketch:** Differentiate the periodic area integral. The tangential part drops out. Symmetrise the truncated double integral and pass to the limit including its boundary terms.
+- **Proof sketch:** The time derivative of the vector area depends only on the normal velocity, and the local part of the velocity contributes the integral of a derivative. In the finite part, pair the contributions of the two points of the curve: the paired kernel is a divergence in the base point and the offset. Its boundary term is smooth up to offset zero, where it is a multiple of γ_ss and has integral zero. At offset L/2 it changes sign under a shift by L/2, so its integral vanishes there as well. No truncation and no limit are needed.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 
@@ -538,7 +538,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Lemma 7.1
 - **Statement:** Put τ = √2 t/(εΛ), v = P(U), and let H₁, H₂ be real functions; U, a and H₂ are smooth. Let a satisfy −a_ττ + Δa = ∂_τH₂/(√2 ε) + v·∇H₂ − ε⁻²H₁ at the point considered, and put b = ½(H₂ + √2 ε a_τ) and U⁺ = Ue^{ia−b}. Then S_ε(U⁺) is given by the formula in Lemma 7.1, with its exact real and imaginary remainders: `outer_identity_of_ne_zero` where U ≠ 0, and `outer_identity`, with the derivatives of U not divided by U, which also holds at the zeros of U; there P(U) = 0 by convention. I7 and A6 supply their own cutoffs in H₁ + iH₂.
 - **Uses:** D2
-- **Proof sketch:** Expand the exponential product, use the wave equation and the algebraic b relation together. Multiply by U before extending over its zeros.
+- **Proof sketch:** The product rules for ∂_t, ∇ and Δ, applied to Ue^{ia−b}, give a polynomial identity at one point, in which the wave equation is used once, together with the relation between a and b. There is no division by U, so the identity also holds at the zeros of U. Where U ≠ 0, substitute ∇U = U(p + iv), with p = Re(∇U/U), to obtain the second form.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### W2 — Weighted spherical means
@@ -546,7 +546,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Lemma 7.2
 - **Statement:** The time integral of r times the spherical mean of ⟨x+rω⟩⁻³ is bounded by C log(2+T)/⟨x⟩.
 - **Uses:** none
-- **Proof sketch:** Integrate in the polar angle for x nonzero. Split near r=‖x‖ and treat ‖x‖≤1 separately.
+- **Proof sketch:** In polar coordinates the left-hand side is the integral of |y|⁻¹⟨x + y⟩⁻³ over the ball |y| < T. Multiply by ⟨x⟩ and split this ball into the parts |y| ≤ |x|/2, |y| > |x|/2 with |y| ≥ 1, and |y| > |x|/2 with |y| < 1. The first and the third part are bounded by constants, and the second by C log(2 + T).
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### W3 — A three-dimensional outer wave estimate
@@ -562,7 +562,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Lemma 7.3
 - **Statement:** Let F be smooth on ℝ³ × [0, T] with all derivatives through order m + 2 at most A⟨x⟩⁻³. Then the derivatives of Kirchhoff’s solution through order m are at most C_m log(2 + T) A⟨x⟩⁻¹ (Lemma 7.3). C_m depends on m only.
 - **Uses:** W2
-- **Proof sketch:** Commute spatial derivatives, recover repeated time derivatives from the equation and track initial traces.
+- **Proof sketch:** With the radius rescaled to [0, 1], Kirchhoff’s formula is −t²/(4π) times the integral of s F(x + tsω, t(1 − s)) over 0 ≤ s ≤ 1 and the unit sphere. All derivatives in space and time then fall on F and on t², so none is lost and no equation is needed for the time derivatives. It remains to bound 1 + t² times the same integral, with ⟨x + tsω⟩⁻³ in place of F, by C log(2 + T)⟨x⟩⁻¹: for t ≥ 1 this is W2, and for t ≤ 1 the weights at x and x + tsω are comparable.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### W5 — Square-root energy growth
@@ -637,7 +637,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Lemma 6.1
 - **Statement:** For every p there is one linear map 𝒦 on the smooth sources with compact support with 𝓛_W𝒦h = h, 𝒦h(0) = 0 and Re∫_{B₂}𝒦h·conj(iW) = 0. If h has the orders p − 2 and q ≤ p through order 4m + 20, then 𝒦h has the orders p and max(q, p − 2) through order m, up to logarithms; for p = 0 the translation moments must vanish. Radial imaginary sources stay radial and imaginary with their order. 𝒦 maps smooth families to smooth families and commutes with the derivatives in the parameters (Lemma 6.1).
 - **Uses:** I5
-- **Proof sketch:** Split radial integrals at the observation radius. Subtract growing polynomial branches mode by mode, treat resonances separately and differentiate the fixed map in the family directions.
+- **Proof sketch:** GLSolvability gives a solution of low growth. The two normalisations make it unique, hence linear in h. For each angular mode k with 2 ≤ k ≤ p, subtract the fields of I5 that grow like r^k, with the pairings of h with the decaying solutions of the same mode as coefficients. The bounds are then those of I5. On sources supported in a fixed disc 𝒦 is bounded in finitely many derivatives on every disc; it therefore extends to the closure of the jets of such sources, which gives the smooth dependence on parameters and the formula for the derivatives.
 - **Status:** proved (26 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### I6 — Far-field cancellation
@@ -704,7 +704,7 @@ Both theorems are cases of `vortex_filament_refined_of_growth`, which proves the
 - **Source:** Lemma 6.3
 - **Statement:** At depth J≥m+8 the slow local and dipole source and H₂ cost ε² up to logs. The radiative tube source costs εA at level m.
 - **Uses:** A2, A3, W1
-- **Proof sketch:** The bound for a single symbol is proved (`symbol_transfer`), and so is the whole source in the tube, for slow and for radiative data (`source_transfer`). The slow source outside the tube, with its dipoles, is `slow_exterior_source`, and `slow_exterior_residual` shows that it comes from the residual of the pure phase (`GPFilament/Approximation/SlowSource.lean`). Differentiate the divided residual outside the core cutoff. Budget inverse ε factors on the inner transition and use r comparable to 1/ε on fixed physical annuli.
+- **Proof sketch:** The bound for a single symbol is proved (`symbol_transfer`), and so is the whole source in the tube, for slow and for radiative data (`source_transfer`). The slow source outside the tube, with its dipoles, is `slow_exterior_source`, and `slow_exterior_residual` shows that it comes from the residual of the pure phase (`GPFilament/Approximation/SlowSource.lean`). In the tube, at r > 5, the source has three terms. The terms with H₁ and with the time derivative of H₂ follow by transferring H₁ and H₂ as single symbols; v·∇H₂ is also transferred as one symbol, after the metric of the chart is expanded and powers of ε are exchanged for powers of 1/r. Outside the tube, the source without its three dipoles has cubic decay.
 - **Status:** proved (27 Dec 2026; axioms `propext`, `Classical.choice`, `Quot.sound`)
 
 ### A6 — Second stage
